@@ -49,7 +49,7 @@ MailWatch es una aplicación que se integra con el correo electrónico del usuar
  
 ```mermaid
 graph TD
-    U1[Usuario final] -->|configura y revisa alertas| APP[MailShield AI]
+    U1[Usuario final] -->|configura y revisa alertas| APP[MailWatch]
     U2[Usuario avanzado] -->|ajusta reglas de cuarentena| APP
     APP -->|lee/mueve correos vía OAuth| GMAIL[Gmail API]
     APP -->|consulta reputación de dominios/URLs| SAFE[Google Safe Browsing / VirusTotal]
