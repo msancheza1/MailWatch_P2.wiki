@@ -1,2 +1,2 @@
 
-1. [Documento maestro - Sprint 0](WIKI)
+1. [Documento maestro - Sprint 0](Sprint 0)
