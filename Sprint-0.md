@@ -384,3 +384,107 @@ flowchart TD
 | **Check Point Harmony Email & Collaboration** (antes Avanan) | Check Point Software Technologies | Pricing no público; licenciamiento por usuario, orientado a grandes organizaciones | Solución empresarial compleja, pensada para departamentos de TI. MailWatch es ligero, personal y con explicaciones simples para usuarios sin conocimientos técnicos. |
 
 **Factor diferenciador general:** las tres alternativas están orientadas principalmente a empresas (licenciamiento por volumen, administración centralizada). MailWatch se posiciona como una solución ligera y personal, con IA explicable, para el usuario final de Gmail.
+
+# Diseño de la Arquitectura
+
+### Alcance del MVP de MailWatch
+
+El MVP de MailWatch busca resolver la dificultad que tienen los usuarios para identificar correos electrónicos fraudulentos, intentos de phishing, mensajes sospechosos o posibles estafas. Actualmente, muchos correos maliciosos utilizan enlaces engañosos, remitentes falsificados, mensajes alarmantes o archivos adjuntos potencialmente peligrosos para obtener información personal, credenciales de acceso o datos financieros de los usuarios.
+
+La primera versión de MailWatch permitirá conectar una cuenta de Gmail, consultar los correos autorizados y analizar diferentes elementos del mensaje, como el remitente, el asunto, el contenido, los enlaces y la información básica de los archivos adjuntos. A partir de este análisis, el sistema calculará un puntaje de riesgo y clasificará cada correo como seguro, sospechoso o potencialmente malicioso. Además, mostrará al usuario las razones principales que influyeron en la clasificación, facilitando la identificación de posibles amenazas.
+
+### ¿Qué funcionalidades estarán incluidas en el MVP? 
+
+El MVP incluirá las funcionalidades necesarias para validar el funcionamiento principal de MailWatch:
+
+- Registro e inicio de sesión de los usuarios en la aplicación.
+- Conexión de una cuenta de Gmail mediante OAuth 2.0.
+- Consulta de correos electrónicos autorizados mediante Gmail API.
+- Extracción de la información necesaria para analizar los mensajes.
+- Identificación del remitente, asunto, contenido y fecha del correo.
+- Identificación de enlaces presentes en el mensaje.
+- Identificación del nombre, tipo, extensión y tamaño de los archivos adjuntos.
+- Cálculo de un puntaje de riesgo para cada correo analizado.
+- Clasificación de los correos como seguros, sospechosos o potencialmente maliciosos.
+- Presentación de los factores que influyeron en la clasificación.
+- Almacenamiento de los resultados obtenidos durante el análisis.
+- Consulta de un historial básico de los correos previamente analizados.
+
+Estas funcionalidades van a permitir validar el flujo principal del sistema como conectar una cuenta de correo, consultar los mensajes, analizarlos, clasificarlos y presentar los resultados al usuario.
+
+### ¿Qué funcionalidades no estarán incluidas en el MVP?
+
+En la primera versión de MailWatch no se incluirán las siguientes funcionalidades:
+
+- Compatibilidad con proveedores de correo diferentes a Gmail, como Outlook, Yahoo Mail u otros servicios.
+- Análisis profundo del contenido interno de los archivos adjuntos.
+- Ejecución o apertura automática de archivos adjuntos.
+- Eliminación automática de correos considerados maliciosos.
+- Movimiento automático de correos a una carpeta de cuarentena.
+- Gestión completa de correos en cuarentena.
+- Aprendizaje automático basado en la retroalimentación de los usuarios.
+- Entrenamiento automático del modelo de clasificación.
+- Panel avanzado de métricas y estadísticas para administradores.
+- Notificaciones mediante SMS, WhatsApp u otros medios externos.
+- Aplicación móvil nativa.
+- Funcionamiento sin conexión a internet.
+
+Estas funcionalidades podrán incorporarse en versiones futuras.
+
+# Dimensiones del sistema y requisitos no funcionales
+
+## 1. Dimensiones del sistema
+
+Las siguientes dimensiones corresponden al escenario esperado para el **MVP de MailWatch**. Estos valores son estimaciones iniciales y deberán validarse posteriormente mediante pruebas de rendimiento.
+
+| Aspecto | Valor estimado |
+|---|---:|
+| Usuarios registrados | Hasta 500 |
+| Usuarios activos simultáneamente | Hasta 50 |
+| Cuentas de Gmail por usuario | 1 |
+| Correos analizados por usuario al día | Hasta 100 |
+| Correos analizados diariamente | Hasta 10.000 |
+| Peticiones promedio | Entre 1 y 5 por segundo |
+| Pico máximo de peticiones | Hasta 20 por segundo |
+| Análisis simultáneos | Hasta 20 |
+| Almacenamiento inicial | Entre 1 GB y 10 GB |
+| Disponibilidad esperada | 95 % |
+
+### 1.1 Tiempos esperados
+
+| Operación | Tiempo máximo esperado |
+|---|---:|
+| Registro o inicio de sesión | 3 segundos |
+| Carga de la pantalla principal | 5 segundos |
+| Consulta inicial de correos | 10 segundos |
+| Análisis individual de un correo | 5 segundos |
+| Análisis de 50 correos | 60 segundos |
+| Visualización de la clasificación | 3 segundos |
+| Generación de una alerta | 5 segundos |
+| Movimiento a cuarentena | 5 segundos |
+| Consulta del panel administrativo | 5 segundos |
+
+> Los tiempos relacionados con Gmail API pueden variar según la conexión a internet, la disponibilidad del servicio y los límites establecidos por Google.
+
+---
+
+## 2. Requisitos no funcionales
+
+| Código | Categoría | Requisito |
+|---|---|---|
+| RNF-01 | Seguridad | MailWatch no debe solicitar ni almacenar directamente la contraseña de Gmail. |
+| RNF-02 | Seguridad | Los tokens de acceso deben almacenarse de forma segura. |
+| RNF-03 | Privacidad | Solo se deben solicitar los permisos mínimos necesarios. |
+| RNF-04 | Privacidad | El sistema debe informar al usuario qué información será procesada. |
+| RNF-05 | Usabilidad | Las clasificaciones deben presentarse en un lenguaje comprensible. |
+| RNF-06 | Rendimiento | El análisis debe ejecutarse en un tiempo razonable para el usuario. |
+| RNF-07 | Disponibilidad | Los errores de servicios externos deben manejarse sin perder información crítica. |
+| RNF-08 | Escalabilidad | La arquitectura debe permitir incorporar nuevos proveedores de correo en el futuro. |
+| RNF-09 | Mantenibilidad | El motor de clasificación debe estar desacoplado de la interfaz y de Gmail API. |
+---
+
+## Modelado del dominio
+
+<img width="692" height="469" alt="MailWatch" src="https://github.com/user-attachments/assets/37b55f74-c188-4057-9d95-519fda1df735" />
+
+
