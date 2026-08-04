@@ -485,7 +485,7 @@ Las siguientes dimensiones corresponden al escenario esperado para el **MVP de M
 
 <img width="692" height="469" alt="MailWatch" src="https://github.com/user-attachments/assets/37b55f74-c188-4057-9d95-519fda1df735" />
 
-### Descripción de los componentes
+## Descripción de los componentes
 
 
 A continuación se describen los componentes y subsistemas que conforman la arquitectura de MailWatch, junto con las tecnologías propuestas para su implementación.
@@ -500,9 +500,9 @@ A continuación se describen los componentes y subsistemas que conforman la arqu
 | **Servicio de reputación de URLs** | Consulta si un enlace o dominio presente en el correo cuenta con reportes de riesgo conocidos, alimentando al motor de clasificación con un indicador adicional. | API de reputación de dominios/URLs |
 | **Base de datos** | Almacena usuarios, tokens de acceso (de forma segura, RNF-02), resultados del análisis, historial y configuración de sensibilidad por usuario. | PostgreSQL / MongoDB |
 
-Esta separación entre backend, motor de clasificación y conector de Gmail responde directamente a los requisitos no funcionales de **mantenibilidad** (RNF-09) y **escalabilidad** (RNF-08), ya que cada componente puede evolucionar, probarse o escalar de forma independiente sin afectar a los demás. Adicionalmente, soporta las dimensiones esperadas del sistema (hasta 20 análisis simultáneos y picos de 20 peticiones por segundo), al permitir escalar el motor de clasificación de forma independiente al resto del backend si la carga de análisis crece más rápido que las demás operaciones.
-
 ---
+## Diagrama de componentes del sistema
+<img width="1360" height="1200" alt="diagrama_componentes_mailwatch" src="https://github.com/user-attachments/assets/c3ad9d7b-6b1e-4dca-9fb3-bb57470a5dda" />
 
 
 
