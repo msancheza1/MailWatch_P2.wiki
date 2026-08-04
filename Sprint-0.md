@@ -88,12 +88,12 @@ Las siguientes funciones se contemplan como expansiones futuras:
 
 | Nombre | Correo institucional | Foto | Rol Scrum | Responsabilidad técnica |
 |---|---|---|---|---|
-| Milena Araque | Por completar | Por agregar | Product Owner | Define la visión del producto, prioriza el backlog y valida los incrementos. |
-| Mariana Sanchez | Por completar | Por agregar | Scrum Master | Facilita el proceso Scrum, coordina las ceremonias y ayuda a eliminar impedimentos. |
-| Samuel Moncada  | Por completar | Por agregar | Development Team | Desarrollo backend e integración con Gmail API. |
-| Helen Yanes | Por completar | Por agregar | Development Team | Desarrollo frontend y experiencia de usuario. |
-| Juan Estaban | Por completar | Por agregar | Development Team | Desarrollo frontend y experiencia de usuario. |
-| Juan Jose Osorio | Por completar | Por agregar | Development Team | Desarrollo del motor de clasificación, procesamiento de datos e inteligencia artificial. |
+| Milena Araque | maraque2010@gmail.com| Por agregar | Product Owner | Define la visión del producto, prioriza el backlog y valida los incrementos. |
+| Mariana Sanchez | msancheza8@eafit.edu.co | Por agregar | Scrum Master | Facilita el proceso Scrum, coordina las ceremonias y ayuda a eliminar impedimentos. |
+| Samuel Moncada  |  | Por agregar | Development Team | Desarrollo backend e integración con Gmail API. |
+| Helen Yanes | P | Por agregar | Development Team | Desarrollo frontend y experiencia de usuario. |
+| Juan Estaban | | Por agregar | Development Team | Desarrollo frontend y experiencia de usuario. |
+| Juan Jose Osorio | | Por agregar | Development Team | Desarrollo del motor de clasificación, procesamiento de datos e inteligencia artificial. |
 
 ---
 
@@ -130,26 +130,32 @@ Se priorizan los siguientes segmentos:
 
 #### Diagrama de contexto
 
-~~~mermaid
+#### Diagrama de contexto
+
+```mermaid
 flowchart LR
-    UF[Usuario final]
-    UA[Usuario avanzado]
-    AD[Administrador]
+    U[Usuario de MailWatch]
     MW[MailWatch]
-    GM[Gmail API]
-    RP[Servicio de reputación de dominios y URLs]
-    MC[Motor de clasificación]
+
+    GMAIL[Gmail API]
+    REP[Servicio de reputación de dominios y URLs]
+    IA[Motor de análisis y clasificación]
     DB[(Base de datos)]
 
-    UF -->|Conecta su cuenta y revisa alertas| MW
-    UA -->|Configura reglas y revisa resultados| MW
-    AD -->|Consulta métricas y errores| MW
+    U -->|Conecta su cuenta de Gmail| MW
+    U -->|Consulta análisis, alertas, historial y cuarentena| MW
+    U -->|Configura preferencias y gestiona correos| MW
 
-    MW -->|Consulta mensajes y modifica etiquetas| GM
-    MW -->|Consulta dominios y enlaces| RP
-    MW -->|Solicita análisis y clasificación| MC
-    MW -->|Guarda usuarios, resultados e historial| DB
-~~~
+    MW -->|Solicita autorización y consulta mensajes| GMAIL
+    GMAIL -->|Entrega mensajes y metadatos autorizados| MW
+
+    MW -->|Consulta reputación de enlaces y dominios| REP
+    REP -->|Devuelve indicadores de riesgo| MW
+
+    MW -->|Envía características del correo| IA
+    IA -->|Devuelve puntaje, clasificación y explicación| MW
+
+    MW -->|Guarda y consulta resultados y configuraciones| DB
 
 ---
 
