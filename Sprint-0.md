@@ -136,26 +136,34 @@ flowchart LR
     U["Usuario"]
     MW["MailWatch"]
     GMAIL["Gmail API"]
-    REP["Servicio de reputación de URLs"]
+    REP["Servicio de 
+reputación de URLs"]
     IA["Motor de clasificación"]
     DB[("Base de datos")]
 
     U -->|"Conecta su cuenta"| MW
-    U -->|"Consulta correos, alertas e historial"| MW
+    U -->|"Consulta correos, alertas
+ e historial"| MW
     U -->|"Gestiona la cuarentena"| MW
 
-    MW -->|"Consulta correos autorizados"| GMAIL
-    GMAIL -->|"Devuelve mensajes y metadatos"| MW
+    MW -->|"Consulta correos 
+autorizados"| GMAIL
+    GMAIL -->|"Devuelve mensajes 
+y metadatos"| MW
 
-    MW -->|"Consulta enlaces y dominios"| REP
-    REP -->|"Devuelve indicadores de riesgo"| MW
+    MW -->|"Consulta enlaces 
+y dominios"| REP
+    REP -->|"Devuelve indicadores 
+de riesgo"| MW
 
     MW -->|"Envía datos del correo"| IA
-    IA -->|"Devuelve clasificación y explicación"| MW
+    IA -->|"Devuelve clasificación
+ y explicación"| MW
 
     MW -->|"Guarda resultados 
 y preferencias"| DB
-    DB -->|"Devuelve historial y configuración"| MW
+    DB -->|"Devuelve historial 
+y configuración"| MW
 ```
 ---
 
