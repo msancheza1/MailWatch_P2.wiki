@@ -502,7 +502,7 @@ A continuación se describen los componentes y subsistemas que conforman la arqu
 
 ---
 ## Diagrama de componentes del sistema
-<img width="1360" height="1200" alt="diagrama_componentes_mailwatch" src="https://github.com/user-attachments/assets/c3ad9d7b-6b1e-4dca-9fb3-bb57470a5dda" />
+
 
 
 
