@@ -1,95 +1,259 @@
-Proyecto Integrador 2 — Sprint 0
+# Proyecto Integrador II — Sprint 0
 
-## Sección 1. Generalidades del Proyecto
- 
-### 1.1 Descripción del problema y su solución software
- 
-**Problemática.** 
-En Colombia, los ataques de phishing, malware y suplantación de identidad por correo electrónico son cada vez más frecuentes. Aunque proveedores como Gmail y Outlook incluyen filtros de seguridad, una parte importante de los correos fraudulentos logra llegar a la bandeja de entrada. La mayoría de los usuarios no tiene el conocimiento técnico para identificar estos intentos de fraude, lo que deriva en pérdidas económicas, robo de datos y accesos no autorizados a cuentas personales y empresariales.
- 
-**Solución propuesta.** 
-MailWatch es una aplicación que se integra con el correo electrónico del usuario (por ejemplo, Gmail) y analiza automáticamente cada mensaje entrante usando inteligencia artificial. El sistema evalúa remitente, dominio, enlaces, adjuntos y contenido del mensaje para estimar un nivel de riesgo, clasifica el correo (seguro / sospechoso / malicioso), explica al usuario por qué se clasificó así, y —según configuración— puede mover el mensaje a una carpeta de cuarentena o bloquearlo antes de que se abra.
- 
-**Alcance del semestre (MVP):**
-- Integración con una cuenta de correo (Gmail vía API).
+## Sección 1. Generalidades del proyecto
+
+### 1.1 Descripción del problema y de la solución software
+
+#### Problemática
+
+El correo electrónico continúa siendo uno de los principales medios utilizados para realizar ataques de phishing, distribuir malware, ejecutar fraudes y suplantar la identidad de personas u organizaciones.
+
+Aunque proveedores como Gmail incorporan filtros de seguridad y detección de spam, algunos mensajes fraudulentos pueden superar estos mecanismos o presentarse de una manera suficientemente convincente para engañar al usuario. Los atacantes pueden utilizar logotipos, nombres de empresas, lenguaje profesional, dominios similares y mensajes de urgencia para inducir a las personas a abrir archivos, ingresar contraseñas, entregar información confidencial o realizar pagos.
+
+Una parte importante de los usuarios no cuenta con los conocimientos técnicos necesarios para verificar la autenticidad del remitente, analizar enlaces, reconocer dominios sospechosos, interpretar mecanismos como SPF, DKIM y DMARC o identificar patrones de ingeniería social.
+
+Esta situación puede provocar:
+
+- Robo de credenciales.
+- Pérdida de información personal o empresarial.
+- Accesos no autorizados a cuentas.
+- Fraudes y pérdidas económicas.
+- Instalación de software malicioso.
+- Suplantación de identidad.
+
+#### Solución propuesta
+
+**MailWatch** es una aplicación web que se integra con la cuenta de correo electrónico del usuario y analiza automáticamente los mensajes entrantes.
+
+Para el producto mínimo viable del semestre, la aplicación se conectará exclusivamente con Gmail mediante Gmail API y OAuth 2.0.
+
+MailWatch analizará diferentes elementos del correo, entre ellos:
+
+- Dirección y dominio del remitente.
+- Nombre mostrado por el remitente.
+- Asunto y contenido textual.
+- Enlaces incluidos en el mensaje.
+- Información básica de los archivos adjuntos.
+- Patrones de urgencia, amenaza, recompensa o solicitud de información.
+- Indicadores de autenticación disponibles.
+- Reputación de dominios y direcciones URL.
+
+A partir de estos datos, el sistema calculará un puntaje de riesgo y clasificará cada correo como:
+
+- **Seguro.**
+- **Sospechoso.**
+- **Potencialmente malicioso.**
+
+Además, el sistema explicará de manera comprensible los principales factores que influyeron en la clasificación.
+
+Cuando un correo presente un nivel de riesgo elevado, MailWatch podrá moverlo a una etiqueta o carpeta de cuarentena para que el usuario lo revise antes de interactuar con enlaces o archivos.
+
+#### Alcance del semestre — MVP
+
+El producto mínimo viable incluirá:
+
+- Registro e inicio de sesión en MailWatch.
+- Integración con una cuenta de Gmail mediante OAuth 2.0.
+- Consulta de mensajes mediante Gmail API.
 - Análisis automático de correos entrantes.
-- Clasificación en seguro / sospechoso / malicioso.
+- Extracción de remitente, dominio, asunto, contenido, enlaces y metadatos.
+- Cálculo de un puntaje de riesgo.
+- Clasificación en seguro, sospechoso o potencialmente malicioso.
 - Explicación del motivo de la clasificación.
-- Carpeta de cuarentena para correos de alto riesgo.
-- Interfaz para visualizar historial de análisis y alertas.
+- Visualización del historial de análisis.
+- Generación de alertas.
+- Creación o uso de una etiqueta de cuarentena.
+- Movimiento de mensajes de alto riesgo a cuarentena.
+- Registro de la decisión final del usuario.
+- Panel básico de métricas para el administrador.
 
- 
+#### Funcionalidades fuera del alcance del MVP
+
+Las siguientes funciones se contemplan como expansiones futuras:
+
+- Integración con Outlook.
+- Aplicación móvil nativa.
+- Eliminación automática definitiva de mensajes.
+- Protección de múltiples cuentas y proveedores.
+- Panel empresarial para PYMES.
+- Facturación y pagos.
+- Planes freemium y suscripciones.
+- Clasificación de correos por productividad o importancia.
+- Análisis avanzado de todos los archivos adjuntos.
+- Respuestas automáticas.
+- Extensiones para navegadores.
+
+---
+
 ### 1.2 Personas y roles del proyecto
- 
-| Nombre | Correo institucional | Foto | Rol en el proyecto |
-|---|---|---|---|
-| | | | Product Owner |
-|  |  |  | Scrum Master |
-|  |  |  | Dev Backend |
-| |  |  | Dev Frontend |
-|  |  |  | Dev IA / Modelado |
- 
 
- 
+| Nombre | Correo institucional | Foto | Rol Scrum | Responsabilidad técnica |
+|---|---|---|---|---|
+| Por completar | Por completar | Por agregar | Product Owner | Define la visión del producto, prioriza el backlog y valida los incrementos. |
+| Por completar | Por completar | Por agregar | Scrum Master | Facilita el proceso Scrum, coordina las ceremonias y ayuda a eliminar impedimentos. |
+| Por completar | Por completar | Por agregar | Development Team | Desarrollo backend e integración con Gmail API. |
+| Por completar | Por completar | Por agregar | Development Team | Desarrollo frontend y experiencia de usuario. |
+| Por completar | Por completar | Por agregar | Development Team | Desarrollo del motor de clasificación, procesamiento de datos e inteligencia artificial. |
+
+> **Nota:** En Scrum, Backend, Frontend e Inteligencia Artificial no constituyen roles Scrum independientes. Estas denominaciones representan responsabilidades técnicas dentro del equipo de desarrollo.
+
+---
+
 ### 1.3 Público objetivo y contexto
- 
-**Tipos de usuario:**
- 
-1. **Usuario final (persona natural):** cualquier persona con cuenta de Gmail que quiera protección adicional contra phishing, sin conocimientos técnicos de seguridad.
-2. **Usuario avanzado / power user:** personas que gestionan información sensible (freelancers, contadores, abogados) y quieren configurar reglas de cuarentena más estrictas.
-3. **Administrador del sistema (interno del equipo):** monitorea el funcionamiento del motor de clasificación y revisa métricas de falsos positivos/negativos.
 
-**Sistemas externos con los que interactúa:**
-- **Gmail API / OAuth 2.0** — para leer y mover correos.
-- **Servicios de reputación de dominios / URLs** (ej. Google Safe Browsing, VirusTotal) — para enriquecer el análisis de enlaces.
-- **Motor / modelo de IA** (propio o vía API de un LLM) — para el análisis semántico del contenido.
-- **Base de datos** — para historial de análisis y configuración del usuario.
+#### Público objetivo principal del MVP
 
-**Diagrama de contexto:**
- 
-```mermaid
-graph TD
-    U1[Usuario final] -->|configura y revisa alertas| APP[MailShield AI]
-    U2[Usuario avanzado] -->|ajusta reglas de cuarentena| APP
-    APP -->|lee/mueve correos vía OAuth| GMAIL[Gmail API]
-    APP -->|consulta reputación de dominios/URLs| SAFE[Google Safe Browsing / VirusTotal]
-    APP -->|analiza contenido del correo| IA[Motor de clasificación IA]
-    APP -->|guarda historial y configuración| DB[(Base de datos)]
-    ADMIN[Administrador del sistema] -->|monitorea métricas| APP
-```
- 
+El MVP estará dirigido principalmente a usuarios individuales de Gmail que no poseen conocimientos especializados en ciberseguridad y necesitan apoyo para identificar correos potencialmente fraudulentos.
+
+Se priorizan los siguientes segmentos:
+
+1. **Estudiantes universitarios:** expuestos a falsas becas, prácticas, convocatorias, ofertas laborales y mensajes institucionales fraudulentos.
+
+2. **Profesionales independientes:** reciben contratos, facturas, comprobantes de pago, documentos y enlaces enviados por clientes.
+
+3. **Creadores de contenido:** reciben propuestas comerciales, colaboraciones, archivos y enlaces de remitentes desconocidos.
+
+4. **Usuarios que realizan trámites digitales:** utilizan el correo para operaciones financieras, laborales, académicas o personales.
+
+5. **Personas con poca experiencia en seguridad digital:** tienen dificultades para identificar dominios falsificados, enlaces engañosos o mensajes de urgencia.
+
+#### Segmentos futuros
+
+En versiones posteriores, MailWatch podría orientarse a:
+
+- Pequeñas y medianas empresas.
+- Equipos de trabajo con múltiples cuentas.
+- Profesionales que manejan información sensible.
+- Usuarios de Outlook u otros proveedores.
+- Organizaciones educativas.
+
+Estos segmentos representan hipótesis comerciales que deberán validarse mediante entrevistas, encuestas y pruebas con usuarios.
+
+#### Sistemas externos con los que interactúa
+
+| Sistema o servicio | Función |
+|---|---|
+| Gmail API | Consultar mensajes, obtener metadatos y modificar etiquetas. |
+| OAuth 2.0 | Autorizar el acceso a Gmail sin almacenar la contraseña del usuario. |
+| Servicio de reputación de dominios o URL | Consultar si un enlace o dominio presenta reportes de riesgo. |
+| Motor de clasificación | Calcular el puntaje de riesgo y asignar una categoría. |
+| Base de datos | Almacenar usuarios, configuraciones, resultados e historial. |
+| Interfaz web | Mostrar alertas, explicaciones, historial y cuarentena. |
+
+Servicios como Google Safe Browsing o VirusTotal se consideran alternativas técnicas. Su uso dependerá de los costos, límites, licencias y condiciones aplicables.
+
+#### Diagrama de contexto
+
+~~~mermaid
+flowchart LR
+    UF[Usuario final]
+    UA[Usuario avanzado]
+    AD[Administrador]
+    MW[MailWatch]
+    GM[Gmail API]
+    RP[Servicio de reputación de dominios y URLs]
+    MC[Motor de clasificación]
+    DB[(Base de datos)]
+
+    UF -->|Conecta su cuenta y revisa alertas| MW
+    UA -->|Configura reglas y revisa resultados| MW
+    AD -->|Consulta métricas y errores| MW
+
+    MW -->|Consulta mensajes y modifica etiquetas| GM
+    MW -->|Consulta dominios y enlaces| RP
+    MW -->|Solicita análisis y clasificación| MC
+    MW -->|Guarda usuarios, resultados e historial| DB
+~~~
+
+---
+
 ### 1.4 Descripción del proceso de interacción
- 
-**Flujo — Usuario final:**
- 
-```mermaid
+
+#### Flujo del usuario final
+
+1. El usuario ingresa a MailWatch.
+2. Inicia sesión en la aplicación.
+3. Selecciona la opción para conectar su cuenta de Gmail.
+4. El sistema solicita autorización mediante OAuth 2.0.
+5. El usuario concede los permisos requeridos.
+6. MailWatch consulta los mensajes autorizados mediante Gmail API.
+7. El sistema extrae remitente, dominio, asunto, contenido, enlaces y metadatos.
+8. El motor analiza los indicadores de riesgo.
+9. El sistema calcula un puntaje.
+10. El correo se clasifica como seguro, sospechoso o potencialmente malicioso.
+11. El resultado y la explicación se almacenan.
+12. El usuario consulta la clasificación desde la interfaz.
+13. Si el riesgo es elevado, el mensaje puede moverse a cuarentena.
+14. El usuario puede conservarlo, restaurarlo, marcarlo como seguro o eliminarlo.
+15. La decisión del usuario se registra como retroalimentación.
+
+#### Diagrama del flujo del usuario
+
+~~~mermaid
 flowchart TD
-    A[Usuario conecta su cuenta de Gmail] --> B[Sistema solicita permisos OAuth]
-    B --> C[Sistema sincroniza correos entrantes]
-    C --> D[Motor de IA analiza remitente, dominio, enlaces, adjuntos y contenido]
-    D --> E{Nivel de riesgo}
-    E -->|Seguro| F[Correo permanece en bandeja de entrada]
-    E -->|Sospechoso| G[Se notifica al usuario con explicación del riesgo]
-    E -->|Malicioso| H[Correo se mueve a cuarentena / se bloquea]
-    G --> I[Usuario decide: marcar como seguro / eliminar]
-    H --> J[Usuario revisa cuarentena y decide acción]
-```
- 
-**Flujo — Administrador:** inicia sesión en el panel interno → consulta métricas de clasificación (falsos positivos/negativos, volumen procesado) → ajusta umbrales del modelo si es necesario.
- 
+    A[Usuario inicia sesión] --> B[Conecta su cuenta de Gmail]
+    B --> C[OAuth solicita autorización]
+    C --> D{¿Permisos concedidos?}
+
+    D -->|No| E[Se informa que no es posible analizar correos]
+    D -->|Sí| F[MailWatch consulta mensajes autorizados]
+
+    F --> G[Extrae remitente, dominio, asunto, contenido y enlaces]
+    G --> H[Aplica reglas y consulta reputación]
+    H --> I[Calcula el puntaje de riesgo]
+    I --> J{Clasificación}
+
+    J -->|Seguro| K[El correo permanece sin cambios]
+    J -->|Sospechoso| L[Se genera una alerta]
+    J -->|Alto riesgo| M[Se mueve a cuarentena]
+
+    K --> N[Resultado disponible en el historial]
+    L --> N
+    M --> N
+
+    N --> O[Usuario revisa la explicación]
+    O --> P{Decisión del usuario}
+
+    P -->|Marcar como seguro| Q[Se registra un posible falso positivo]
+    P -->|Mantener en cuarentena| R[El correo continúa aislado]
+    P -->|Eliminar| S[Se ejecuta la acción autorizada]
+~~~
+
+#### Flujo del administrador
+
+1. El administrador inicia sesión.
+2. El sistema valida sus permisos.
+3. Consulta el volumen de correos procesados.
+4. Revisa la distribución de clasificaciones.
+5. Analiza errores y reportes.
+6. Consulta falsos positivos y falsos negativos.
+7. Evalúa el rendimiento del motor de clasificación.
+8. Propone ajustes en las reglas o en los umbrales.
+9. Los cambios se prueban antes de aplicarse.
+
+---
+
 ### 1.5 Glosario de términos
- 
+
 | Término | Definición |
 |---|---|
-| Phishing | Técnica de ingeniería social que busca engañar al usuario para que revele información sensible o ejecute una acción dañina. |
-| Suplantación de identidad (spoofing) | Falsificación del remitente o dominio de un correo para hacerlo parecer legítimo. |
-| Cuarentena | Espacio aislado donde se retienen correos considerados de alto riesgo antes de que el usuario los abra. |
-| Falso positivo | Correo legítimo clasificado incorrectamente como malicioso. |
+| Phishing | Técnica de ingeniería social que busca engañar al usuario para obtener información, credenciales o dinero. |
+| Malware | Software diseñado para realizar acciones dañinas o no autorizadas. |
+| Suplantación de identidad | Acción de hacerse pasar por una persona, empresa o servicio legítimo. |
+| Spoofing | Falsificación de datos como el remitente, dominio o dirección de origen. |
+| Cuarentena | Espacio o etiqueta donde se aíslan mensajes considerados de alto riesgo. |
+| Falso positivo | Correo legítimo clasificado incorrectamente como sospechoso o malicioso. |
 | Falso negativo | Correo malicioso clasificado incorrectamente como seguro. |
-| SPF / DKIM / DMARC | Protocolos de autenticación de correo que verifican que el remitente esté autorizado a enviar en nombre de un dominio. |
-| OAuth 2.0 | Protocolo de autorización usado para que la app acceda a la cuenta de Gmail sin manejar la contraseña del usuario. |
-| Nivel de riesgo (risk score) | Valor calculado por el modelo de IA que resume la probabilidad de que un correo sea malicioso. |
- 
+| SPF | Mecanismo que permite indicar qué servidores están autorizados para enviar correos en nombre de un dominio. |
+| DKIM | Mecanismo de firma que ayuda a verificar la integridad y procedencia de un correo. |
+| DMARC | Política que utiliza los resultados de SPF y DKIM para determinar el tratamiento de mensajes no autenticados. |
+| OAuth 2.0 | Protocolo de autorización que permite conceder acceso limitado sin entregar directamente la contraseña. |
+| Gmail API | Interfaz que permite a una aplicación autorizada consultar y gestionar información de Gmail. |
+| Puntaje de riesgo | Valor numérico que representa el nivel estimado de riesgo de un correo. |
+| Modelo de clasificación | Componente que asigna una categoría al correo a partir de las características analizadas. |
+| Reputación de dominio | Evaluación basada en antecedentes, reportes y comportamiento asociado con un dominio. |
+| MVP | Versión mínima del producto que permite validar sus funciones principales y su propuesta de valor. |
+| API | Conjunto de mecanismos que permite la comunicación entre aplicaciones. |
 ---
 
 # Sección 2. Determinación de necesidades
