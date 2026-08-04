@@ -60,7 +60,6 @@ El producto mínimo viable incluirá:
 - Cálculo de un puntaje de riesgo.
 - Clasificación en seguro, sospechoso o potencialmente malicioso.
 - Explicación del motivo de la clasificación.
-- Visualización del historial de análisis.
 - Generación de alertas.
 - Creación o uso de una etiqueta de cuarentena.
 - Movimiento de mensajes de alto riesgo a cuarentena.
@@ -89,13 +88,12 @@ Las siguientes funciones se contemplan como expansiones futuras:
 
 | Nombre | Correo institucional | Foto | Rol Scrum | Responsabilidad técnica |
 |---|---|---|---|---|
-| Por completar | Por completar | Por agregar | Product Owner | Define la visión del producto, prioriza el backlog y valida los incrementos. |
-| Por completar | Por completar | Por agregar | Scrum Master | Facilita el proceso Scrum, coordina las ceremonias y ayuda a eliminar impedimentos. |
-| Por completar | Por completar | Por agregar | Development Team | Desarrollo backend e integración con Gmail API. |
-| Por completar | Por completar | Por agregar | Development Team | Desarrollo frontend y experiencia de usuario. |
-| Por completar | Por completar | Por agregar | Development Team | Desarrollo del motor de clasificación, procesamiento de datos e inteligencia artificial. |
-
-> **Nota:** En Scrum, Backend, Frontend e Inteligencia Artificial no constituyen roles Scrum independientes. Estas denominaciones representan responsabilidades técnicas dentro del equipo de desarrollo.
+| Milena Araque | Por completar | Por agregar | Product Owner | Define la visión del producto, prioriza el backlog y valida los incrementos. |
+| Mariana Sanchez | Por completar | Por agregar | Scrum Master | Facilita el proceso Scrum, coordina las ceremonias y ayuda a eliminar impedimentos. |
+| Samuel Moncada  | Por completar | Por agregar | Development Team | Desarrollo backend e integración con Gmail API. |
+| Helen Yanes | Por completar | Por agregar | Development Team | Desarrollo frontend y experiencia de usuario. |
+| Juan Estaban | Por completar | Por agregar | Development Team | Desarrollo frontend y experiencia de usuario. |
+| Juan Jose Osorio | Por completar | Por agregar | Development Team | Desarrollo del motor de clasificación, procesamiento de datos e inteligencia artificial. |
 
 ---
 
@@ -115,19 +113,8 @@ Se priorizan los siguientes segmentos:
 
 4. **Usuarios que realizan trámites digitales:** utilizan el correo para operaciones financieras, laborales, académicas o personales.
 
-5. **Personas con poca experiencia en seguridad digital:** tienen dificultades para identificar dominios falsificados, enlaces engañosos o mensajes de urgencia.
+5. **Pequeñas y medianas empresas (PYMES):** Empresas que no cuentan con un departamento especializado en ciberseguridad y necesitan proteger múltiples cuentas de correo con una solución económica.
 
-#### Segmentos futuros
-
-En versiones posteriores, MailWatch podría orientarse a:
-
-- Pequeñas y medianas empresas.
-- Equipos de trabajo con múltiples cuentas.
-- Profesionales que manejan información sensible.
-- Usuarios de Outlook u otros proveedores.
-- Organizaciones educativas.
-
-Estos segmentos representan hipótesis comerciales que deberán validarse mediante entrevistas, encuestas y pruebas con usuarios.
 
 #### Sistemas externos con los que interactúa
 
@@ -140,7 +127,6 @@ Estos segmentos representan hipótesis comerciales que deberán validarse median
 | Base de datos | Almacenar usuarios, configuraciones, resultados e historial. |
 | Interfaz web | Mostrar alertas, explicaciones, historial y cuarentena. |
 
-Servicios como Google Safe Browsing o VirusTotal se consideran alternativas técnicas. Su uso dependerá de los costos, límites, licencias y condiciones aplicables.
 
 #### Diagrama de contexto
 
@@ -173,19 +159,21 @@ flowchart LR
 
 1. El usuario ingresa a MailWatch.
 2. Inicia sesión en la aplicación.
-3. Selecciona la opción para conectar su cuenta de Gmail.
-4. El sistema solicita autorización mediante OAuth 2.0.
-5. El usuario concede los permisos requeridos.
-6. MailWatch consulta los mensajes autorizados mediante Gmail API.
-7. El sistema extrae remitente, dominio, asunto, contenido, enlaces y metadatos.
-8. El motor analiza los indicadores de riesgo.
-9. El sistema calcula un puntaje.
-10. El correo se clasifica como seguro, sospechoso o potencialmente malicioso.
-11. El resultado y la explicación se almacenan.
-12. El usuario consulta la clasificación desde la interfaz.
-13. Si el riesgo es elevado, el mensaje puede moverse a cuarentena.
-14. El usuario puede conservarlo, restaurarlo, marcarlo como seguro o eliminarlo.
-15. La decisión del usuario se registra como retroalimentación.
+3. Conecta su cuenta de Gmail mediante OAuth 2.0.
+4. Autoriza los permisos solicitados.
+5. MailWatch consulta los mensajes autorizados mediante Gmail API.
+6. El sistema extrae información como remitente, dominio, asunto, contenido, enlaces y metadatos.
+7. El motor de análisis evalúa los indicadores de riesgo.
+8. El sistema calcula un puntaje y clasifica el correo como seguro, sospechoso o potencialmente malicioso.
+9. El resultado y la explicación se almacenan en el historial.
+10. El usuario puede ingresar a la interfaz para revisar:
+    - Correos analizados.
+    - Alertas generadas.
+    - Motivos de la clasificación.
+    - Mensajes enviados a cuarentena.
+    - Métricas básicas de su cuenta.
+11. El usuario puede marcar un correo como seguro, mantenerlo en cuarentena, restaurarlo o eliminarlo.
+12. La decisión del usuario se registra como retroalimentación para evaluar la precisión del sistema.
 
 #### Diagrama del flujo del usuario
 
@@ -218,18 +206,6 @@ flowchart TD
     P -->|Mantener en cuarentena| R[El correo continúa aislado]
     P -->|Eliminar| S[Se ejecuta la acción autorizada]
 ~~~
-
-#### Flujo del administrador
-
-1. El administrador inicia sesión.
-2. El sistema valida sus permisos.
-3. Consulta el volumen de correos procesados.
-4. Revisa la distribución de clasificaciones.
-5. Analiza errores y reportes.
-6. Consulta falsos positivos y falsos negativos.
-7. Evalúa el rendimiento del motor de clasificación.
-8. Propone ajustes en las reglas o en los umbrales.
-9. Los cambios se prueban antes de aplicarse.
 
 ---
 
