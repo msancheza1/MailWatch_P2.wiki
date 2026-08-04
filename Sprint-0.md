@@ -464,8 +464,6 @@ Las siguientes dimensiones corresponden al escenario esperado para el **MVP de M
 | Movimiento a cuarentena | 5 segundos |
 | Consulta del panel administrativo | 5 segundos |
 
-> Los tiempos relacionados con Gmail API pueden variar según la conexión a internet, la disponibilidad del servicio y los límites establecidos por Google.
-
 ---
 
 ## 2. Requisitos no funcionales
