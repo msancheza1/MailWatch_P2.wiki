@@ -130,10 +130,6 @@ Se priorizan los siguientes segmentos:
 
 #### Diagrama de contexto
 
-#### Diagrama de contexto
-
-#### Diagrama de contexto
-
 ```mermaid
 flowchart LR
 
@@ -157,7 +153,8 @@ flowchart LR
     MW -->|"Envía datos del correo"| IA
     IA -->|"Devuelve clasificación y explicación"| MW
 
-    MW -->|"Guarda resultados y preferencias"| DB
+    MW -->|"Guarda resultados 
+y preferencias"| DB
     DB -->|"Devuelve historial y configuración"| MW
 ```
 ---
