@@ -487,7 +487,6 @@ Las siguientes dimensiones corresponden al escenario esperado para el **MVP de M
 
 ### Descripción de los componentes
 
-[#descripción-de-los-componentes](#descripción-de-los-componentes)
 
 A continuación se describen los componentes y subsistemas que conforman la arquitectura de MailWatch, junto con las tecnologías propuestas para su implementación.
 
@@ -505,31 +504,5 @@ Esta separación entre backend, motor de clasificación y conector de Gmail resp
 
 ---
 
-### Diagrama de componentes del sistema
-
-[#diagrama-de-componentes-del-sistema](#diagrama-de-componentes-del-sistema)
-
-```
-flowchart TD
-    U["Usuario"] --> FE["Frontend web"]
-    FE --> BE
-
-    subgraph BE["Backend / API MailWatch"]
-        AUTH["Autenticación OAuth2"]
-        GMAILC["Conector Gmail API"]
-        ENGINE["Motor de clasificación
-(desacoplado - RNF-09)"]
-        REP["Servicio de reputación
-de URLs"]
-        DB[("Base de datos")]
-    end
-
-    BE -->|"Consulta correos autorizados"| GMAIL["Gmail API"]
-    BE -->|"Consulta dominios/enlaces"| REPEXT["Servicio de reputación externo"]
-```
-
-    Loading
-
-**Justificación del diseño:** se optó por una arquitectura de **backend desacoplado por componentes** en lugar de un monolito rígido, porque el RNF-09 exige explícitamente que el motor de clasificación esté separado de la interfaz y de Gmail API. Esto permite, por ejemplo, incorporar nuevos proveedores de correo en el futuro (RNF-08, fuera del alcance del MVP) sin modificar el motor de clasificación, y escalar de forma independiente el componente con mayor carga (el motor de clasificación) frente a los picos esperados de hasta 20 análisis simultáneos y 20 peticiones por segundo.
 
 
