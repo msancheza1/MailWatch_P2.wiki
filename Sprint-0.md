@@ -132,31 +132,34 @@ Se priorizan los siguientes segmentos:
 
 #### Diagrama de contexto
 
+#### Diagrama de contexto
+
 ```mermaid
 flowchart LR
-    U[Usuario de MailWatch]
-    MW[MailWatch]
 
-    GMAIL[Gmail API]
-    REP[Servicio de reputación de dominios y URLs]
-    IA[Motor de análisis y clasificación]
-    DB[(Base de datos)]
+    U["Usuario"]
+    MW["MailWatch"]
+    GMAIL["Gmail API"]
+    REP["Servicio de reputación de URLs"]
+    IA["Motor de clasificación"]
+    DB[("Base de datos")]
 
-    U -->|Conecta su cuenta de Gmail| MW
-    U -->|Consulta análisis, alertas, historial y cuarentena| MW
-    U -->|Configura preferencias y gestiona correos| MW
+    U -->|"Conecta su cuenta"| MW
+    U -->|"Consulta correos, alertas e historial"| MW
+    U -->|"Gestiona la cuarentena"| MW
 
-    MW -->|Solicita autorización y consulta mensajes| GMAIL
-    GMAIL -->|Entrega mensajes y metadatos autorizados| MW
+    MW -->|"Consulta correos autorizados"| GMAIL
+    GMAIL -->|"Devuelve mensajes y metadatos"| MW
 
-    MW -->|Consulta reputación de enlaces y dominios| REP
-    REP -->|Devuelve indicadores de riesgo| MW
+    MW -->|"Consulta enlaces y dominios"| REP
+    REP -->|"Devuelve indicadores de riesgo"| MW
 
-    MW -->|Envía características del correo| IA
-    IA -->|Devuelve puntaje, clasificación y explicación| MW
+    MW -->|"Envía datos del correo"| IA
+    IA -->|"Devuelve clasificación y explicación"| MW
 
-    MW -->|Guarda y consulta resultados y configuraciones| DB
-
+    MW -->|"Guarda resultados y preferencias"| DB
+    DB -->|"Devuelve historial y configuración"| MW
+```
 ---
 
 ### 1.4 Descripción del proceso de interacción
