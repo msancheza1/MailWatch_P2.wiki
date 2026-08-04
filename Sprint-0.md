@@ -485,4 +485,51 @@ Las siguientes dimensiones corresponden al escenario esperado para el **MVP de M
 
 <img width="692" height="469" alt="MailWatch" src="https://github.com/user-attachments/assets/37b55f74-c188-4057-9d95-519fda1df735" />
 
+### Descripción de los componentes
+
+[#descripción-de-los-componentes](#descripción-de-los-componentes)
+
+A continuación se describen los componentes y subsistemas que conforman la arquitectura de MailWatch, junto con las tecnologías propuestas para su implementación.
+
+| Componente | Descripción | Tecnología propuesta |
+| ---------- | ----------- | --------------------- |
+| **Frontend web** | Interfaz donde el usuario inicia sesión, conecta su cuenta de Gmail, revisa el historial de correos analizados, las alertas generadas y la cuarentena. | React / Next.js |
+| **Backend / API REST** | Orquesta el flujo completo del sistema: recibe las peticiones del frontend, coordina la consulta a Gmail, el análisis de riesgo y el almacenamiento de resultados. Expone los endpoints consumidos por el frontend. | Node.js (NestJS) o FastAPI (Python) |
+| **Servicio de autenticación OAuth 2.0** | Gestiona el inicio de sesión y la autorización de acceso a Gmail sin almacenar la contraseña del usuario (RNF-01), solicitando únicamente los permisos mínimos necesarios (RNF-03). | Google OAuth 2.0 |
+| **Conector Gmail API** | Consulta los mensajes autorizados, extrae remitente, dominio, asunto, contenido, enlaces y metadatos de adjuntos, y modifica etiquetas (labels) para futuras funcionalidades de cuarentena. | Gmail API |
+| **Motor de clasificación (Risk Engine)** | Componente desacoplado de la interfaz y de Gmail API (RNF-09). Recibe los datos extraídos del correo, calcula el puntaje de riesgo, clasifica el mensaje como seguro, sospechoso o potencialmente malicioso, y genera la explicación en lenguaje natural. | Python (motor de reglas + modelo de clasificación) |
+| **Servicio de reputación de URLs** | Consulta si un enlace o dominio presente en el correo cuenta con reportes de riesgo conocidos, alimentando al motor de clasificación con un indicador adicional. | API de reputación de dominios/URLs |
+| **Base de datos** | Almacena usuarios, tokens de acceso (de forma segura, RNF-02), resultados del análisis, historial y configuración de sensibilidad por usuario. | PostgreSQL / MongoDB |
+
+Esta separación entre backend, motor de clasificación y conector de Gmail responde directamente a los requisitos no funcionales de **mantenibilidad** (RNF-09) y **escalabilidad** (RNF-08), ya que cada componente puede evolucionar, probarse o escalar de forma independiente sin afectar a los demás. Adicionalmente, soporta las dimensiones esperadas del sistema (hasta 20 análisis simultáneos y picos de 20 peticiones por segundo), al permitir escalar el motor de clasificación de forma independiente al resto del backend si la carga de análisis crece más rápido que las demás operaciones.
+
+---
+
+### Diagrama de componentes del sistema
+
+[#diagrama-de-componentes-del-sistema](#diagrama-de-componentes-del-sistema)
+
+```
+flowchart TD
+    U["Usuario"] --> FE["Frontend web"]
+    FE --> BE
+
+    subgraph BE["Backend / API MailWatch"]
+        AUTH["Autenticación OAuth2"]
+        GMAILC["Conector Gmail API"]
+        ENGINE["Motor de clasificación
+(desacoplado - RNF-09)"]
+        REP["Servicio de reputación
+de URLs"]
+        DB[("Base de datos")]
+    end
+
+    BE -->|"Consulta correos autorizados"| GMAIL["Gmail API"]
+    BE -->|"Consulta dominios/enlaces"| REPEXT["Servicio de reputación externo"]
+```
+
+    Loading
+
+**Justificación del diseño:** se optó por una arquitectura de **backend desacoplado por componentes** en lugar de un monolito rígido, porque el RNF-09 exige explícitamente que el motor de clasificación esté separado de la interfaz y de Gmail API. Esto permite, por ejemplo, incorporar nuevos proveedores de correo en el futuro (RNF-08, fuera del alcance del MVP) sin modificar el motor de clasificación, y escalar de forma independiente el componente con mayor carga (el motor de clasificación) frente a los picos esperados de hasta 20 análisis simultáneos y 20 peticiones por segundo.
+
 
