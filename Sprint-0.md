@@ -93,7 +93,7 @@ Las siguientes funciones se contemplan como expansiones futuras:
 | Samuel Moncada  |  | Por agregar | Development Team | Desarrollo backend e integración con Gmail API. |
 | Helen Yanes | hyanesd@eafit.edu.co | Por agregar | Development Team | Desarrollo frontend y experiencia de usuario. |
 | Juan Esteban Martínez | jemartineb@eafit.edu.co | Por agregar | Development Team | Desarrollo frontend y experiencia de usuario. |
-| Juan Jose Osorio | | Por agregar | Development Team | Desarrollo del motor de clasificación, procesamiento de datos e inteligencia artificial. |
+| Juan Jose Osorio | jjosorioa3@eafit.edu.co| Por agregar | Development Team | Desarrollo del motor de clasificación, procesamiento de datos e inteligencia artificial. |
 
 ---
 
