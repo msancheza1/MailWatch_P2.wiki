@@ -92,7 +92,7 @@ Las siguientes funciones se contemplan como expansiones futuras:
 | Mariana Sanchez | msancheza8@eafit.edu.co | Por agregar | Scrum Master | Facilita el proceso Scrum, coordina las ceremonias y ayuda a eliminar impedimentos. |
 | Samuel Moncada  |  | Por agregar | Development Team | Desarrollo backend e integración con Gmail API. |
 | Helen Yanes | P | Por agregar | Development Team | Desarrollo frontend y experiencia de usuario. |
-| Juan Estaban | | jemartineb@eafit.edu.co | Development Team | Desarrollo frontend y experiencia de usuario. |
+| Juan Estaban | jemartineb@eafit.edu.co | Por agregar | Development Team | Desarrollo frontend y experiencia de usuario. |
 | Juan Jose Osorio | | Por agregar | Development Team | Desarrollo del motor de clasificación, procesamiento de datos e inteligencia artificial. |
 
 ---
