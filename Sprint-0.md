@@ -492,17 +492,19 @@ A continuación se describen los componentes y subsistemas que conforman la arqu
 
 | Componente | Descripción | Tecnología propuesta |
 | ---------- | ----------- | --------------------- |
-| **Frontend web** | Interfaz donde el usuario inicia sesión, conecta su cuenta de Gmail, revisa el historial de correos analizados, las alertas generadas y la cuarentena. | React / Next.js |
-| **Backend / API REST** | Orquesta el flujo completo del sistema: recibe las peticiones del frontend, coordina la consulta a Gmail, el análisis de riesgo y el almacenamiento de resultados. Expone los endpoints consumidos por el frontend. | Node.js (NestJS) o FastAPI (Python) |
-| **Servicio de autenticación OAuth 2.0** | Gestiona el inicio de sesión y la autorización de acceso a Gmail sin almacenar la contraseña del usuario (RNF-01), solicitando únicamente los permisos mínimos necesarios (RNF-03). | Google OAuth 2.0 |
+| **App de escritorio (Windows)** | Aplicación instalable que el usuario descarga una sola vez, conecta su cuenta de Gmail y corre en segundo plano, mostrando el historial, alertas y clasificación de correos sin requerir configuración adicional. | Electron + React (o WPF/.NET) |
+| **Backend / API REST** | Orquesta el flujo completo del sistema: recibe las peticiones del cliente de escritorio, coordina la consulta a Gmail, el análisis de riesgo y el almacenamiento de resultados. | Node.js (NestJS) o FastAPI (Python) |
+| **Servicio de autenticación OAuth 2.0** | Gestiona la conexión con Gmail sin almacenar la contraseña del usuario (RNF-01), solicitando únicamente los permisos mínimos necesarios (RNF-03). | Google OAuth 2.0 |
 | **Conector Gmail API** | Consulta los mensajes autorizados, extrae remitente, dominio, asunto, contenido, enlaces y metadatos de adjuntos, y modifica etiquetas (labels) para futuras funcionalidades de cuarentena. | Gmail API |
-| **Motor de clasificación (Risk Engine)** | Componente desacoplado de la interfaz y de Gmail API (RNF-09). Recibe los datos extraídos del correo, calcula el puntaje de riesgo, clasifica el mensaje como seguro, sospechoso o potencialmente malicioso, y genera la explicación en lenguaje natural. | Python (motor de reglas + modelo de clasificación) |
-| **Servicio de reputación de URLs** | Consulta si un enlace o dominio presente en el correo cuenta con reportes de riesgo conocidos, alimentando al motor de clasificación con un indicador adicional. | API de reputación de dominios/URLs |
-| **Base de datos** | Almacena usuarios, tokens de acceso (de forma segura, RNF-02), resultados del análisis, historial y configuración de sensibilidad por usuario. | PostgreSQL / MongoDB |
+| **Motor de clasificación (Risk Engine)** | Componente desacoplado de la interfaz y de Gmail API (RNF-09). Calcula el puntaje de riesgo, clasifica el mensaje como seguro, sospechoso o potencialmente malicioso, y genera la explicación en lenguaje natural. | Python (motor de reglas + modelo de clasificación) |
+| **Servicio de reputación de URLs** | Consulta si un enlace o dominio presente en el correo cuenta con reportes de riesgo conocidos. | API de reputación de dominios/URLs |
+| **Base de datos** | Almacena usuarios, tokens de acceso (de forma segura, RNF-02), resultados del análisis, historial y configuración de sensibilidad. | PostgreSQL / MongoDB |
+
 
 ---
 ## Diagrama de componentes del sistema
 
+<img width="602" height="592" alt="diagrama_componentes_mailwatch_desktop drawio" src="https://github.com/user-attachments/assets/8519ef2b-d176-4657-ac2e-e60672d72f60" />
 
 
 
