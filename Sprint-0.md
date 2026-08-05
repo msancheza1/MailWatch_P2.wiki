@@ -391,7 +391,9 @@ flowchart TD
 
 ## 3.1 User Story Maping
 
-<img width="2560" height="1822" alt="image" src="https://github.com/user-attachments/assets/913710b6-a380-46dd-87eb-fb1c6927c6a2" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/913710b6-a380-46dd-87eb-fb1c6927c6a2" width="1200">
+</p>
 
 ## 3.2 Backlog
 
