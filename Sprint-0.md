@@ -513,7 +513,7 @@ A continuación se describen los componentes y subsistemas que conforman la arqu
 
 https://www.figma.com/make/2TEXMBBM6BhMXqdoERoh3P/MailWatch-Dashboard-Design?fullscreen=1&t=cycRwTyYsI2mkU3Z-1&code-node-id=0-6
 
-<img width="1470" height="787" alt="Captura de pantalla 2026-08-04 a la(s) 7 53 36 p m" src="https://github.com/user-attachments/assets/46422112-2e24-4d59-abb8-68ee3841ed34" />
+<img alt="Captura de pantalla 2026-08-04 a la(s) 7 53 36 p m" src="https://github.com/user-attachments/assets/46422112-2e24-4d59-abb8-68ee3841ed34" />
 
 <img width="1470" height="785" alt="Captura de pantalla 2026-08-04 a la(s) 7 53 50 p m" src="https://github.com/user-attachments/assets/075a39c2-8b10-47f6-bf3c-27f4659088df" />
 
