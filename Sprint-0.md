@@ -385,6 +385,172 @@ flowchart TD
 
 **Factor diferenciador general:** las tres alternativas están orientadas principalmente a empresas (licenciamiento por volumen, administración centralizada). MailWatch se posiciona como una solución ligera y personal, con IA explicable, para el usuario final de Gmail.
 
+---
+
+# Sección 3. User Story Mapping y Backlog del Producto
+
+## 3.1 User Story Maping
+
+<img width="2560" height="1822" alt="image" src="https://github.com/user-attachments/assets/913710b6-a380-46dd-87eb-fb1c6927c6a2" />
+
+## 3.2 Backlog
+
+https://github.com/users/msancheza1/projects/6/views/1 
+
+## 3.3 Sprint 1 Planing 
+
+# Sprint 1 Planning
+
+## Información general
+
+**Sprint:** 1  
+**Objetivo:** Implementar el flujo principal del sistema de detección de phishing, desde la recepción de correos de prueba hasta su análisis, clasificación y cuarentena automática.
+
+**Duración:** 2 semanas *(ajusta según lo acordado por tu equipo).*
+
+---
+
+# US-01 - Receive simulated emails from the test dataset
+
+## Historia de Usuario
+
+**Como** sistema  
+**quiero** recibir correos electrónicos desde un conjunto de datos de prueba  
+**para** iniciar el proceso de análisis sin depender aún de una integración con Gmail.
+
+### Tareas
+
+- Crear el conjunto de correos de prueba.
+- Diseñar la estructura del correo (remitente, asunto, cuerpo, enlaces y archivos).
+- Implementar la carga de correos.
+- Validar el formato de los datos.
+- Realizar pruebas de carga.
+
+### Criterios de aceptación
+
+- El sistema carga correctamente todos los correos del dataset.
+- Cada correo contiene la información necesaria para el análisis.
+- No se presentan errores durante la carga.
+
+### Estimación
+
+**5 Story Points**
+
+---
+
+# US-02 - Analyze sender, domain, links, attachments and content
+
+## Historia de Usuario
+
+**Como** usuario  
+**quiero** que el sistema analice los elementos principales del correo  
+**para** identificar posibles indicadores de phishing.
+
+### Tareas
+
+- Analizar el remitente.
+- Analizar el dominio.
+- Extraer enlaces.
+- Analizar archivos adjuntos.
+- Analizar el contenido del correo.
+- Consolidar los resultados del análisis.
+
+### Criterios de aceptación
+
+- El sistema identifica correctamente remitente y dominio.
+- Se detectan los enlaces presentes.
+- Los archivos adjuntos son analizados.
+- Se genera un resultado de análisis para cada correo.
+
+### Estimación
+
+**8 Story Points**
+
+---
+
+# US-03 - Classify email as safe, suspicious or malicious
+
+## Historia de Usuario
+
+**Como** usuario  
+**quiero** que el sistema clasifique automáticamente cada correo  
+**para** conocer su nivel de riesgo.
+
+### Tareas
+
+- Implementar la lógica de clasificación.
+- Definir reglas iniciales del modelo.
+- Asignar una categoría al correo.
+- Guardar el resultado.
+- Realizar pruebas de clasificación.
+
+### Criterios de aceptación
+
+- Todos los correos reciben una clasificación.
+- Solo existen tres categorías:
+  - Safe
+  - Suspicious
+  - Malicious
+- La clasificación queda almacenada correctamente.
+
+### Estimación
+
+**8 Story Points**
+
+---
+
+# US-05 - Auto-move malicious emails to quarantine folder
+
+## Historia de Usuario
+
+**Como** usuario  
+**quiero** que los correos maliciosos sean enviados automáticamente a cuarentena  
+**para** reducir el riesgo de abrirlos accidentalmente.
+
+### Tareas
+
+- Crear la carpeta de cuarentena.
+- Implementar la lógica de movimiento.
+- Verificar que únicamente los correos maliciosos sean movidos.
+- Registrar la acción realizada.
+- Realizar pruebas.
+
+### Criterios de aceptación
+
+- Solo los correos clasificados como "Malicious" son enviados a cuarentena.
+- Los correos "Safe" y "Suspicious" permanecen disponibles.
+- El movimiento queda registrado correctamente.
+
+### Estimación
+
+**5 Story Points**
+
+---
+
+# Resumen del Sprint
+
+| Historia | Prioridad | Story Points |
+|----------|-----------|--------------|
+| US-01 | Alta | 5 |
+| US-02 | Alta | 8 |
+| US-03 | Alta | 8 |
+| US-05 | Alta | 5 |
+
+**Total estimado:** **26 Story Points**
+
+---
+
+## Objetivo del Sprint
+
+Al finalizar el Sprint 1, el sistema será capaz de:
+
+- Recibir correos electrónicos desde un dataset de prueba.
+- Analizar remitente, dominio, enlaces, archivos adjuntos y contenido.
+- Clasificar los correos en **Safe**, **Suspicious** o **Malicious**.
+- Enviar automáticamente los correos maliciosos a una carpeta de cuarentena.
+
+---
+
 #Diseño de la Arquitectura
 
 ### Alcance del MVP de MailWatch
