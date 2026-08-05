@@ -385,7 +385,7 @@ flowchart TD
 
 **Factor diferenciador general:** las tres alternativas están orientadas principalmente a empresas (licenciamiento por volumen, administración centralizada). MailWatch se posiciona como una solución ligera y personal, con IA explicable, para el usuario final de Gmail.
 
-# Diseño de la Arquitectura
+#Diseño de la Arquitectura
 
 ### Alcance del MVP de MailWatch
 
