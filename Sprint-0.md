@@ -515,12 +515,12 @@ https://www.figma.com/make/2TEXMBBM6BhMXqdoERoh3P/MailWatch-Dashboard-Design?ful
 
 <img alt="Captura de pantalla 2026-08-04 a la(s) 7 53 36 p m" src="https://github.com/user-attachments/assets/46422112-2e24-4d59-abb8-68ee3841ed34" />
 
-<img width="1470" height="785" alt="Captura de pantalla 2026-08-04 a la(s) 7 53 50 p m" src="https://github.com/user-attachments/assets/075a39c2-8b10-47f6-bf3c-27f4659088df" />
+<img alt="Captura de pantalla 2026-08-04 a la(s) 7 53 50 p m" src="https://github.com/user-attachments/assets/075a39c2-8b10-47f6-bf3c-27f4659088df" />
 
-<img width="1470" height="786" alt="Captura de pantalla 2026-08-04 a la(s) 7 54 01 p m" src="https://github.com/user-attachments/assets/ee4ec7e0-b226-4485-b41c-79bc74c41cc8" />
+<img alt="Captura de pantalla 2026-08-04 a la(s) 7 54 01 p m" src="https://github.com/user-attachments/assets/ee4ec7e0-b226-4485-b41c-79bc74c41cc8" />
 
-<img width="1470" height="786" alt="Captura de pantalla 2026-08-04 a la(s) 7 54 12 p m" src="https://github.com/user-attachments/assets/785e2a51-122d-4d00-ac58-cff8db830d62" />
+<img alt="Captura de pantalla 2026-08-04 a la(s) 7 54 12 p m" src="https://github.com/user-attachments/assets/785e2a51-122d-4d00-ac58-cff8db830d62" />
 
 https://www.figma.com/make/IoO20CKHLN9ayAMaat6s33/Gmail-con-integraci%C3%B3n-MailWatch?code-node-id=0-6&p=f&t=l2czbcla2extmjdU-0&fullscreen=1
 
-<img width="1470" height="785" alt="Captura de pantalla 2026-08-04 a la(s) 7 54 26 p m" src="https://github.com/user-attachments/assets/48e0a8b9-8d42-4b81-b431-5e8eaed00363" />
+<img alt="Captura de pantalla 2026-08-04 a la(s) 7 54 26 p m" src="https://github.com/user-attachments/assets/48e0a8b9-8d42-4b81-b431-5e8eaed00363" />
