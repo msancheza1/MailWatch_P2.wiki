@@ -23,7 +23,7 @@ Esta situación puede provocar:
 
 #### Solución propuesta
 
-**MailWatch** es una aplicación web que se integra con la cuenta de correo electrónico del usuario y analiza automáticamente los mensajes entrantes.
+**MailWatch** es una aplicación para desktop que se integra con la cuenta de correo electrónico del usuario y analiza automáticamente los mensajes entrantes.
 
 Para el producto mínimo viable del semestre, la aplicación se conectará exclusivamente con Gmail mediante Gmail API y OAuth 2.0.
 
