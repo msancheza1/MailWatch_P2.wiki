@@ -687,3 +687,9 @@ https://www.figma.com/make/2TEXMBBM6BhMXqdoERoh3P/MailWatch-Dashboard-Design?ful
 https://www.figma.com/make/IoO20CKHLN9ayAMaat6s33/Gmail-con-integraci%C3%B3n-MailWatch?code-node-id=0-6&p=f&t=l2czbcla2extmjdU-0&fullscreen=1
 
 <img alt="Captura de pantalla 2026-08-04 a la(s) 7 54 26 p m" src="https://github.com/user-attachments/assets/48e0a8b9-8d42-4b81-b431-5e8eaed00363" />
+
+
+---
+
+# video sprint 0
+https://youtu.be/A9YBDENXCL4 
