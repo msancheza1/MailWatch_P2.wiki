@@ -401,14 +401,9 @@ https://github.com/users/msancheza1/projects/6/views/1
 
 ## 3.3 Sprint 1 Planing 
 
-# Sprint 1 Planning
-
 ## Información general
 
-**Sprint:** 1  
 **Objetivo:** Implementar el flujo principal del sistema de detección de phishing, desde la recepción de correos de prueba hasta su análisis, clasificación y cuarentena automática.
-
-**Duración:** 2 semanas *(ajusta según lo acordado por tu equipo).*
 
 ---
 
