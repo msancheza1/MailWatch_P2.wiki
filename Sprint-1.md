@@ -14,7 +14,7 @@ El Sprint 1 busca validar la lógica principal del producto antes de realizar in
  
 ---
  
-# Cambios planteados después de la Sprint Review Sprint 0
+# Cambios planteados después del Review Sprint 0
  
 Durante la revisión del Sprint 0 se identificaron oportunidades de mejora relacionadas con:
  
