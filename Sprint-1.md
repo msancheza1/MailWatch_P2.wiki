@@ -288,6 +288,7 @@ El sistema evalúa:
 - Palabras sospechosas.
 - Enlaces.
 - Archivos adjuntos.
+
 Como resultado genera una clasificación:
  
 - Safe.
