@@ -1,6 +1,4 @@
-# Proyecto Integrador II
- 
-# MailWatch
+# Proyecto Integrador II - MailWatch
  
 # Sprint 1
  
