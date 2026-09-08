@@ -490,21 +490,6 @@ Evidencia:
  
 ---
  
-# Conexión HU-CA-CP
- 
-|Historia|Criterio aceptación|Caso prueba|
-|-|-|-|
-|US-01|CA-US01-01|CP-US01-01|
-|US-01|CA-US01-02|CP-US01-02|
-|US-02|CA-US02-01|CP-US02-01|
-|US-02|CA-US02-02|CP-US02-02|
-|US-03|CA-US03-01|CP-US03-01|
-|US-03|CA-US03-02|CP-US03-02|
-|US-05|CA-US05-01|CP-US05-01|
-|US-05|CA-US05-02|CP-US05-02|
- 
----
- 
 # Calidad del software
  
 # Estándares de nombramiento
