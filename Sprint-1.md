@@ -491,74 +491,310 @@ Evidencia:
 ---
  
 # Calidad del software
+ # Estándares de nombramiento
  
-# Estándares de nombramiento
- 
-Para mantener consistencia en el código se utilizarán estándares definidos por la comunidad.
- 
-## Python
- 
-PEP8
- 
-Ejemplo variables:
- 
-```python
-risk_score
-email_data
-analysis_result
-```
- 
-Clases:
- 
-```python
-EmailAnalyzer
-RiskClassifier
-```
+Para mantener consistencia, legibilidad y facilitar el mantenimiento del código se utilizarán estándares definidos por la comunidad para el desarrollo con TypeScript y Next.js.
  
 ---
  
 ## TypeScript
  
-Convenciones:
+### Variables y funciones
  
-Componentes:
+Se utilizará **camelCase** para nombrar variables, funciones y métodos.
  
-```
-PascalCase
-```
- 
-Variables:
+Ejemplos:
  
 ```
-camelCase
+riskScore
+emailData
+analysisResult
+calculateRiskScore()
+analyzeEmail()
+```
+ 
+---
+ 
+### Componentes
+ 
+Los componentes desarrollados con React dentro de Next.js utilizarán **PascalCase**.
+ 
+Ejemplos:
+ 
+```
+EmailAnalyzer
+RiskComponent
+DashboardCard
+QuarantineTable
+```
+ 
+Los archivos de componentes utilizarán la extensión:
+ 
+```
+.tsx
 ```
  
 Ejemplo:
  
-```typescript
-emailAnalyzer
-RiskComponent
+```
+EmailAnalyzer.tsx
+RiskCard.tsx
 ```
  
 ---
  
-# Análisis estático de código
+### Interfaces y tipos
  
-## Ruff
+Las interfaces y tipos utilizarán **PascalCase** debido a que representan estructuras de datos.
  
-Herramienta utilizada para:
+Ejemplos:
  
-- Revisar errores.
-- Detectar malas prácticas.
-- Validar estilo.
+```typescript
+interface EmailAnalysis {
+ 
+}
+ 
+interface User {
+ 
+}
+ 
+type RiskLevel = {
+ 
+}
+```
+ 
 ---
  
-## Black
+### Constantes
  
-Herramienta utilizada para:
+Las constantes globales utilizarán **UPPER_SNAKE_CASE**.
  
-- Formatear código automáticamente.
-- Mantener consistencia.
+Ejemplos:
+ 
+```
+MAX_RISK_SCORE
+DEFAULT_THRESHOLD
+API_TIMEOUT
+```
+ 
+---
+ 
+## Next.js
+ 
+### Organización de archivos
+ 
+La estructura del proyecto seguirá una organización basada en responsabilidades.
+ 
+Ejemplo:
+ 
+```
+src/
+ ├── app/
+ ├── components/
+ ├── services/
+ ├── types/
+ ├── utils/
+ └── database/
+```
+ 
+---
+ 
+### Rutas
+ 
+Las rutas dentro de la aplicación utilizarán nombres en minúscula y separados por guiones.
+ 
+Ejemplos:
+ 
+```
+/dashboard
+/analyze-email
+/quarantine
+```
+ 
+---
+ 
+### Servicios
+ 
+Los servicios utilizarán camelCase y nombres relacionados con la funcionalidad que realizan.
+ 
+Ejemplos:
+ 
+```
+emailService.ts
+analysisService.ts
+userService.ts
+```
+ 
+---
+ 
+## Motor de análisis
+ 
+### Rule-Based Risk Engine (TypeScript)
+ 
+El motor de análisis seguirá las mismas convenciones utilizadas en TypeScript.
+ 
+---
+ 
+### Clases
+ 
+Las clases utilizarán PascalCase.
+ 
+Ejemplos:
+ 
+```
+EmailAnalyzer
+RiskClassifier
+RiskEngine
+```
+ 
+---
+ 
+### Métodos
+ 
+Los métodos utilizarán camelCase.
+ 
+Ejemplos:
+ 
+```
+analyzeEmail()
+calculateRiskScore()
+classifyRisk()
+```
+ 
+---
+ 
+### Variables del análisis
+ 
+Las variables utilizarán camelCase.
+ 
+Ejemplos:
+ 
+```
+riskScore
+suspiciousIndicators
+analysisResult
+emailFeatures
+```
+ 
+---
+ 
+## Base de datos
+ 
+### PostgreSQL
+ 
+Las tablas y columnas seguirán la convención **snake_case** para mantener consistencia en la base de datos.
+ 
+---
+ 
+### Tablas
+ 
+Las tablas utilizarán nombres descriptivos en plural.
+ 
+Ejemplos:
+ 
+```
+users
+emails
+email_analysis
+quarantine_records
+```
+ 
+---
+ 
+### Columnas
+ 
+Las columnas utilizarán snake_case.
+ 
+Ejemplos:
+ 
+```
+user_id
+email_address
+risk_score
+created_at
+```
+ 
+---
+ 
+### Llaves
+ 
+Las llaves primarias utilizarán:
+ 
+```
+id
+```
+ 
+Las llaves foráneas utilizarán:
+ 
+```
+nombre_tabla_id
+```
+ 
+Ejemplos:
+ 
+```
+user_id
+email_id
+```
+ 
+---
+ 
+## Git
+ 
+### Ramas
+ 
+Se utilizará GitHub Flow para organizar el desarrollo.
+ 
+Formato:
+ 
+```
+feature/nombre-funcionalidad
+bugfix/nombre-error
+hotfix/nombre-cambio
+```
+ 
+Ejemplos:
+ 
+```
+feature/email-analysis
+feature/user-login
+bugfix/risk-calculation
+```
+ 
+---
+ 
+### Commits
+ 
+Los mensajes de commit seguirán una estructura basada en Conventional Commits.
+ 
+Formato:
+ 
+```
+tipo: descripción
+```
+ 
+Tipos utilizados:
+ 
+```
+feat:
+fix:
+docs:
+refactor:
+test:
+chore:
+```
+ 
+Ejemplos:
+ 
+```
+feat: implement email analysis module
+fix: correct risk score calculation
+docs: update sprint documentation
+```
+ 
+---
+ 
+Estos estándares permiten mantener un código organizado, facilitar el trabajo colaborativo entre integrantes del equipo y garantizar una estructura preparada para futuras funcionalidades como autenticación de usuarios, integración con Gmail y mejoras del motor de análisis.
 ---
  
 # Extras
