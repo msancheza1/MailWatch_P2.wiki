@@ -179,7 +179,7 @@ Convertirse en una herramienta de apoyo para la protección del correo electrón
  
 ---
  
-# 1.2 Análisis de mercado
+# Sección 2. Análisis de mercado
  
 # Investigación de mercado
  
@@ -274,7 +274,7 @@ Por manejar información sensible de estudiantes y personal administrativo.
  
 ---
  
-# 1.3 Producto o servicio
+# Sección 3. Producto o servicio
  
 # Descripción del producto
  
@@ -316,9 +316,9 @@ Permite reducir errores humanos mediante alertas y aislamiento.
  
 ---
  
-# Sección 2. Casos de prueba
+# Casos de prueba
  
-# 2.1 Diseño casos de prueba
+# Diseño casos de prueba
  
 Los casos de prueba fueron diseñados siguiendo la relación:
  
@@ -462,7 +462,7 @@ Correo no enviado a cuarentena.
  
 ---
  
-# 2.2 Ejecución de pruebas y reporte de errores
+# Ejecución de pruebas y reporte de errores
  
 ## Evidencias
  
@@ -499,7 +499,7 @@ Evidencia:
  
 ---
  
-# 2.3 Conexión HU-CA-CP
+# Conexión HU-CA-CP
  
 |Historia|Criterio aceptación|Caso prueba|
 |-|-|-|
@@ -514,9 +514,9 @@ Evidencia:
  
 ---
  
-# Sección 3. Calidad del software
+# Calidad del software
  
-# 3.1 Estándares de nombramiento
+# Estándares de nombramiento
  
 Para mantener consistencia en el código se utilizarán estándares definidos por la comunidad.
  
@@ -566,7 +566,7 @@ RiskComponent
  
 ---
  
-# 3.2 Análisis estático de código
+# Análisis estático de código
  
 ## Ruff
  
@@ -585,7 +585,7 @@ Herramienta utilizada para:
 - Mantener consistencia.
 ---
  
-# 3.3 Extras
+# Extras
  
 # Estrategia Git
  
@@ -619,9 +619,9 @@ Se implementará un pipeline que valide:
 - Análisis estático.
 ---
  
-# Sección 4. Desarrollo de código
+# Desarrollo de código
  
-# 4.1 Cumplimiento funcional
+# Cumplimiento funcional
  
 Durante el Sprint 1 se implementan:
  
@@ -634,7 +634,7 @@ Durante el Sprint 1 se implementan:
  
 ---
  
-# 4.2 Gestión técnica del desarrollo
+# Gestión técnica del desarrollo
  
 El proyecto utiliza GitHub para:
  
@@ -654,20 +654,12 @@ docs/
  
 ---
  
-# Sección 5. Sustentación
+# Sustentación
  
 # Video Sprint 1
  
 En esta sección se adjunta la evidencia correspondiente a la Sprint Review.
  
-Contenido del video:
- 
-- Sprint Goal.
-- Avances realizados.
-- Demostración del MVP.
-- Historias completadas.
-- Pendientes.
-- Comentarios del cliente.
 Video:
  
 (Pegar enlace)
