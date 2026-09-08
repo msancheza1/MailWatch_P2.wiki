@@ -88,7 +88,7 @@ Responsabilidades:
  
 ## Backend
  
-### FastAPI + Python
+### Next.js + TypeScript
  
 Responsabilidades:
  
@@ -99,7 +99,7 @@ Responsabilidades:
  
 ## Motor de análisis
  
-### Python
+### Rule-Based Risk Engine (TypeScript)
  
 Implementación inicial:
  
