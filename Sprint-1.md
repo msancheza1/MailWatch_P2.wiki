@@ -791,8 +791,7 @@ feat: implement email analysis module
 fix: correct risk score calculation
 docs: update sprint documentation
 ```
- 
-Estos estándares permiten mantener un código organizado, facilitar el trabajo colaborativo entre integrantes del equipo y garantizar una estructura preparada para futuras funcionalidades como autenticación de usuarios, integración con Gmail y mejoras del motor de análisis.
+
 ---
  
 # Extras
