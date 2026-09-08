@@ -66,19 +66,10 @@ Para Sprint 1 se define:
  
 | Funcionalidad | Estado |
 |-|-|
-|Carga de correos mediante dataset|Sprint 1|
-|Análisis de información del correo|Sprint 1|
-|Detección de indicadores sospechosos|Sprint 1|
-|Clasificación del riesgo|Sprint 1|
+|Recepción de correos mediante dataset|Sprint 1|
+|Análisis de características del correo|Sprint 1|
+|Clasificación del correo|Sprint 1|
 |Cuarentena simulada|Sprint 1|
- 
-## Funcionalidades futuras
- 
-|Funcionalidad|Sprint|
-|-|-|
-|Integración Gmail API|Sprint futuro|
-|OAuth 2.0|Sprint futuro|
-|Movimiento real de correos a Gmail|Sprint futuro|
  
 ---
  
