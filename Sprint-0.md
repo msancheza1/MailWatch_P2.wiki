@@ -90,7 +90,7 @@ Las siguientes funciones se contemplan como expansiones futuras:
 |---|---|---|---|---|
 | Milena Araque | maraque2010@gmail.com| Por agregar | Product Owner | Define la visión del producto, prioriza el backlog y valida los incrementos. |
 | Mariana Sanchez | msancheza8@eafit.edu.co | Por agregar | Scrum Master | Facilita el proceso Scrum, coordina las ceremonias y ayuda a eliminar impedimentos. |
-| Samuel Moncada  |  | Por agregar | Development Team | Desarrollo backend e integración con Gmail API. |
+| Samuel Moncada  | smoncadam@eafit.edu.co | Por agregar | Development Team | Desarrollo backend e integración con Gmail API. |
 | Helen Yanes | hyanesd@eafit.edu.co | Por agregar | Development Team | Desarrollo frontend y experiencia de usuario. |
 | Juan Esteban Martínez | jemartineb@eafit.edu.co | Por agregar | Development Team | Desarrollo frontend y experiencia de usuario. |
 | Juan Jose Osorio | jjosorioa3@eafit.edu.co| Por agregar | Development Team | Desarrollo del motor de clasificación, procesamiento de datos e inteligencia artificial. |
