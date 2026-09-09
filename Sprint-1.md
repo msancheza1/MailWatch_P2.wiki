@@ -1006,22 +1006,5 @@ En esta sección se adjunta la evidencia correspondiente a la Sprint Review.
  
 Video:
  
-(Pegar enlace)
+
  
----
- 
-# Acta Sprint Review
- 
-Fecha:
- 
-Participantes:
- 
-## Resultados presentados
- 
--
-## Observaciones del cliente
- 
--
-## Compromisos siguientes sprint
- 
--
