@@ -457,11 +457,10 @@ Correo no enviado a cuarentena.
  
 ## Evidencias
  
-Las evidencias de ejecución serán almacenadas mediante:
- 
-- Capturas de pantalla.
-- Reportes de pruebas.
-- Evidencias dentro de GitHub Issues.
+<img width="943" height="238" alt="image" src="https://github.com/user-attachments/assets/0c18c314-a167-46ee-8f0f-655bf751c5d7" />
+<img width="1136" height="235" alt="image" src="https://github.com/user-attachments/assets/0b59c847-7da4-4dff-b21b-cb54f3d9d093" />
+
+
 ---
  
 ## Reporte de errores
