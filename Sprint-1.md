@@ -309,147 +309,283 @@ Permite reducir errores humanos mediante alertas y aislamiento.
  
 # Casos de prueba
  
-# Diseño casos de prueba
+# Diseño de casos de prueba
  
 Los casos de prueba fueron diseñados siguiendo la relación:
  
-Historia de usuario → Criterio de aceptación → Caso de prueba
+**Historia de usuario → Criterio de aceptación → Caso de prueba**
+ 
+Los casos se definieron teniendo en cuenta las funcionalidades implementadas en el backend y los escenarios establecidos para cada historia de usuario.
  
 ---
  
-# US-01 Recepción de correos
+## US-01 Recepción de correos
  
-## CP-US01-01
+### CP-US01-01
  
-Tipo:
+**Tipo:** Happy Path
  
-Happy Path
+**Entrada:**
  
-Entrada:
+Dataset válido de correos electrónicos en formato CSV, con los campos necesarios para realizar el registro:
  
-Dataset válido.
+- `sender`
+- `recipient`
+- `subject`
+- `content`
+- `received_date`
+- `has_attachment`
+**Procedimiento:**
  
-Resultado esperado:
+Se carga el dataset de correos mediante el servicio de recepción.
  
-Los correos son cargados correctamente.
+**Resultado esperado:**
  
----
+El sistema procesa correctamente el archivo, inserta los correos que contienen los campos obligatorios y muestra el mensaje:
  
-## CP-US01-02
+> `Dataset cargado correctamente`
  
-Tipo:
+Además, se informa la cantidad de correos insertados.
  
-Flujo alternativo
+**Resultado obtenido:**
  
-Entrada:
- 
-Correo sin campos obligatorios.
- 
-Resultado esperado:
- 
-El sistema rechaza el registro.
- 
----
- 
-# US-02 Análisis de correo
- 
-## CP-US02-01
- 
-Tipo:
- 
-Happy Path
- 
-Entrada:
- 
-Correo con remitente, dominio y URL.
- 
-Resultado esperado:
- 
-Sistema identifica indicadores.
+Prueba exitosa. Los correos que contienen la información requerida pueden ser procesados y almacenados en la base de datos.
  
 ---
  
-## CP-US02-02
+### CP-US01-02
  
-Tipo:
+**Tipo:** Flujo alternativo
  
-Flujo alternativo
+**Entrada:**
  
-Entrada:
+Correo sin uno o más campos obligatorios, por ejemplo:
  
-Correo sin enlaces.
+- `sender`
+- `subject`
+- `content`
+**Procedimiento:**
  
-Resultado esperado:
+Se procesa un dataset que contiene un correo con información incompleta.
  
-Sistema continúa análisis correctamente.
+**Resultado esperado:**
  
----
+El sistema omite el correo que no contiene los campos obligatorios y continúa con el procesamiento de los demás registros válidos.
  
-# US-03 Clasificación
+**Resultado obtenido:**
  
-## CP-US03-01
- 
-Tipo:
- 
-Happy Path
- 
-Entrada:
- 
-Correo con múltiples indicadores.
- 
-Resultado esperado:
- 
-Clasificación Malicious.
+Prueba exitosa. Los registros que no contienen la información obligatoria no son insertados.
  
 ---
  
-## CP-US03-02
+## US-02 Análisis de correo
  
-Tipo:
+### CP-US02-01
  
-Flujo alternativo
+**Tipo:** Happy Path
  
-Entrada:
+**Entrada:**
  
-Correo sin indicadores.
+Correo con diferentes indicadores de riesgo, como:
  
-Resultado esperado:
+- Remitente con dominio sospechoso.
+- URL potencialmente peligrosa.
+- Palabras relacionadas con riesgo como `password`, `verify`, `urgent`, `account`, `login`, `security` o `reset`.
+**Procedimiento:**
  
-Clasificación Safe.
+Se ejecuta el análisis sobre el correo almacenado.
+ 
+**Resultado esperado:**
+ 
+El sistema identifica los indicadores encontrados y asigna un nivel de riesgo de acuerdo con la cantidad de indicadores detectados:
+ 
+| Indicadores detectados | Nivel de riesgo |
+|---|---|
+| 0 indicadores | `LOW` |
+| 1 o 2 indicadores | `MEDIUM` |
+| 3 o más indicadores | `HIGH` |
+ 
+**Resultado obtenido:**
+ 
+Prueba exitosa. El sistema identifica los indicadores encontrados en el correo y genera el nivel de riesgo correspondiente.
  
 ---
  
-# US-05 Cuarentena simulada
+### CP-US02-02
  
-## CP-US05-01
+**Tipo:** Flujo alternativo
  
-Tipo:
+**Entrada:**
  
-Happy Path
+Correo sin enlaces y sin indicadores evidentes de riesgo.
  
-Entrada:
+**Procedimiento:**
  
-Correo Malicious.
+Se ejecuta el análisis sobre el correo.
  
-Resultado esperado:
+**Resultado esperado:**
  
-Correo enviado a cuarentena simulada.
+El sistema continúa con el análisis aunque el correo no contenga URLs. Si no se encuentran indicadores, el correo queda con un nivel de riesgo `LOW`.
+ 
+**Resultado obtenido:**
+ 
+Prueba exitosa. La ausencia de enlaces no impide que el sistema continúe realizando el análisis.
  
 ---
  
-## CP-US05-02
+## US-03 Clasificación del correo
  
-Tipo:
+### CP-US03-01
  
-Flujo alternativo
+**Tipo:** Happy Path
  
-Entrada:
+**Entrada:**
  
-Correo Safe.
+Correo con un score de riesgo de `90` y múltiples razones asociadas:
  
-Resultado esperado:
+- Dominio sospechoso.
+- URL peligrosa.
+- Lenguaje urgente.
+**Procedimiento:**
  
-Correo no enviado a cuarentena.
+Se envía una solicitud `POST` al endpoint `/risk-classification` con el score y las razones correspondientes.
+ 
+**Resultado esperado:**
+ 
+El sistema debe clasificar el correo como `Malicious`. La respuesta esperada es:
+ 
+```text
+score: 90
+category: Malicious
+```
+ 
+junto con las razones recibidas.
+ 
+**Resultado obtenido:**
+ 
+Prueba exitosa.
+ 
+La prueba realizada mediante el endpoint devolvió:
+ 
+| score | category | reasons |
+|---|---|---|
+| 90 | Malicious | {Dominio sospechoso, URL peligrosa} |
+ 
+La clasificación se realiza como `Malicious` cuando el score es mayor o igual a 70.
+ 
+---
+ 
+### CP-US03-02
+ 
+**Tipo:** Flujo alternativo
+ 
+**Entrada:**
+ 
+Correo con un score de riesgo de `10` y sin razones de riesgo: `[]`
+ 
+**Procedimiento:**
+ 
+Se envía la información al endpoint `/risk-classification` para realizar la clasificación.
+ 
+**Resultado esperado:**
+ 
+El sistema debe clasificar el correo como `Safe`. La respuesta esperada es:
+ 
+```text
+score: 10
+category: Safe
+```
+ 
+con una lista de razones vacía.
+ 
+**Resultado obtenido:**
+ 
+Prueba exitosa.
+ 
+El sistema clasifica los correos con un score inferior a 40 como `Safe`.
+ 
+---
+ 
+### CP-US03-03
+ 
+**Tipo:** Flujo alternativo
+ 
+**Entrada:**
+ 
+Correo con un score de riesgo de `50` y una razón asociada: `Palabra sospechosa`
+ 
+**Procedimiento:**
+ 
+Se envía la información al endpoint `/risk-classification` para realizar la clasificación.
+ 
+**Resultado esperado:**
+ 
+El sistema debe clasificar el correo como `Suspicious`. La respuesta esperada es:
+ 
+```text
+score: 50
+category: Suspicious
+```
+ 
+junto con la razón recibida.
+ 
+**Resultado obtenido:**
+ 
+Prueba exitosa.
+ 
+La prueba realizada mediante el endpoint devolvió:
+ 
+| score | category | reasons |
+|---|---|---|
+| 50 | Suspicious | {Palabra sospechosa} |
+ 
+El sistema clasifica los correos con un score entre 40 y 69 como `Suspicious`.
+ 
+---
+ 
+## US-05 Cuarentena simulada
+ 
+### CP-US05-01
+ 
+**Tipo:** Happy Path
+ 
+**Entrada:**
+ 
+Correo previamente clasificado como `Malicious`.
+ 
+**Procedimiento:**
+ 
+Se intenta enviar el correo clasificado como malicioso al mecanismo de cuarentena simulada.
+ 
+**Resultado esperado:**
+ 
+El correo debe ser enviado a la cuarentena simulada para evitar que continúe su flujo normal.
+ 
+**Resultado obtenido:**
+ 
+Pendiente de implementación y ejecución.
+ 
+---
+ 
+### CP-US05-02
+ 
+**Tipo:** Flujo alternativo
+ 
+**Entrada:**
+ 
+Correo previamente clasificado como `Safe`.
+ 
+**Procedimiento:**
+ 
+Se intenta procesar el correo mediante el mecanismo de cuarentena simulada.
+ 
+**Resultado esperado:**
+ 
+El correo no debe ser enviado a la cuarentena, ya que fue clasificado como seguro.
+ 
+**Resultado obtenido:**
+ 
+Pendiente de implementación y ejecución.
  
 ---
  
