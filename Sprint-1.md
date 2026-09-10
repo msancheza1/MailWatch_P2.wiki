@@ -1004,7 +1004,7 @@ docs/
  
 En esta sección se adjunta la evidencia correspondiente a la Sprint Review.
  
-Video:
+Video: https://youtu.be/1JIkyDkLA0Y?si=EaUQtOJq8Q7XwLVI
  
 --- 
 
