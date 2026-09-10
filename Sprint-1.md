@@ -1006,5 +1006,166 @@ En esta sección se adjunta la evidencia correspondiente a la Sprint Review.
  
 Video:
  
+--- 
 
+# Acta de Review 
+
+## 1. Información de la reunión
+
+**Tipo de reunión:** Sprint Review
+**Proyecto:** MailWatch
+**Repositorio:** MailWatch_P2
+**Fecha:** 10 de septiembre de 2026
+**Modalidad:** Reunión con el usuario
+**Objetivo:** Revisar los requisitos implementados durante el Sprint 1 y presentar los requisitos planificados para el Sprint 2, verificando su funcionamiento, apariencia y alcance.
+
+---
+
+## 2. Objetivo de la reunión
+
+La reunión tuvo como propósito realizar una revisión de los avances del proyecto, mostrando al usuario las funcionalidades implementadas durante el Sprint 1 y explicando cómo se visualizan y cómo funcionan dentro de la aplicación.
+
+Posteriormente, se presentaron los requisitos funcionales que serán desarrollados durante el Sprint 2, explicando su propósito, comportamiento esperado y la forma en que se integrarán con las funcionalidades existentes.
+
+La reunión permitió recibir retroalimentación del usuario y verificar que el desarrollo realizado y el plan de trabajo del siguiente sprint estén alineados con las necesidades del proyecto.
+
+---
+
+## 3. Temas tratados
+
+### 3.1 Revisión del Sprint 1
+
+Se realizó una demostración de los requisitos funcionales desarrollados durante el Sprint 1.
+
+Durante la demostración se revisó:
+
+* La apariencia general de la aplicación.
+* La navegación entre las diferentes secciones.
+* El funcionamiento de las funcionalidades implementadas.
+* El flujo que debe seguir el usuario para utilizar las funcionalidades.
+* La forma en que el sistema presenta la información.
+* La interacción del usuario con las funcionalidades desarrolladas.
+* La relación entre los requisitos definidos y su implementación dentro del sistema.
+
+Se explicó al usuario cómo utilizar las funcionalidades disponibles y se verificó que el comportamiento observado correspondiera con lo definido en los requisitos.
+
+---
+
+### 3.2 Presentación de los requisitos del Sprint 2
+
+Después de revisar el Sprint 1, se presentaron los requisitos funcionales que serán abordados durante el Sprint 2.
+
+Los requisitos revisados fueron:
+
+#### US-04 — Explicación de la clasificación
+
+Se explicó que el sistema permitirá al usuario conocer las razones por las cuales un correo fue clasificado como peligroso.
+
+La funcionalidad contempla mostrar información como:
+
+* Razones de la clasificación.
+* Indicadores detectados.
+* Puntaje o nivel de riesgo.
+
+El objetivo es que el usuario pueda comprender la decisión tomada por el sistema y no solamente recibir una clasificación sin explicación.
+
+---
+
+#### US-06 — Configuración del nivel de sensibilidad
+
+Se presentó la funcionalidad que permitirá configurar el nivel de protección del sistema.
+
+Se contemplan los niveles:
+
+* **Estándar**
+* **Estricto**
+
+Se explicó que la configuración seleccionada deberá guardarse y posteriormente ser utilizada por el sistema durante el análisis de los correos.
+
+---
+
+#### US-07 — Administración de cuarentena
+
+Se explicó el funcionamiento esperado de la sección de cuarentena.
+
+El usuario podrá gestionar los correos que hayan sido enviados a cuarentena mediante diferentes acciones:
+
+* Revisar los detalles del correo.
+* Liberar un correo.
+* Eliminar un correo.
+
+Se explicó que esta funcionalidad permitirá al usuario tomar una decisión sobre los correos que el sistema haya identificado como potencialmente peligrosos.
+
+---
+
+#### US-13 — Registro de usuario
+
+Se revisó el requisito relacionado con la creación de cuentas de usuario.
+
+Se explicó el flujo esperado:
+
+1. El usuario ingresa sus datos.
+2. El sistema valida la información.
+3. Si los datos son correctos, se crea la cuenta.
+4. Si el correo ya se encuentra registrado, el sistema debe informar la situación y evitar la creación de una cuenta duplicada.
+
+Este requisito se encuentra actualmente implementado.
+
+---
+
+#### US-14 — Inicio de sesión
+
+Finalmente, se presentó el requisito correspondiente al inicio de sesión.
+
+Se explicó que los usuarios registrados podrán ingresar al sistema mediante sus credenciales.
+
+El sistema deberá:
+
+* Permitir el acceso cuando las credenciales sean correctas.
+* Rechazar el acceso cuando las credenciales sean incorrectas.
+* Proteger el acceso a las funcionalidades que requieran autenticación.
+
+---
+
+## 4. Retroalimentación del usuario
+
+Durante la reunión se revisaron tanto los requisitos implementados como los requisitos que serán desarrollados.
+
+La demostración permitió validar visualmente el estado actual de la aplicación y explicar al usuario el comportamiento de las funcionalidades.
+
+La retroalimentación obtenida será considerada durante el desarrollo del Sprint 2, especialmente en aspectos relacionados con:
+
+* Claridad de la información presentada.
+* Facilidad de uso.
+* Flujo de navegación.
+* Comprensión de las clasificaciones realizadas por el sistema.
+* Gestión de los correos enviados a cuarentena.
+* Configuración del nivel de protección.
+* Acceso y gestión de usuarios.
+
+---
+
+## 5. Acuerdos
+
+Como resultado de la reunión se establecieron los siguientes puntos:
+
+1. Se continuará trabajando sobre los requisitos definidos para el Sprint 2.
+2. Las funcionalidades del Sprint 2 deberán mantener coherencia con las funcionalidades desarrolladas durante el Sprint 1.
+3. La explicación de las clasificaciones deberá ser comprensible para el usuario.
+4. La configuración del nivel de sensibilidad deberá afectar realmente el comportamiento del análisis.
+5. La sección de cuarentena deberá permitir administrar los correos de acuerdo con las acciones definidas en el requisito.
+6. Las funcionalidades relacionadas con usuarios deberán mantener un flujo claro de registro e inicio de sesión.
+7. Se realizará una nueva revisión de las funcionalidades desarrolladas al finalizar el Sprint 2.
+
+---
+
+## 6. Conclusiones
+
+La reunión permitió realizar una revisión del estado actual del proyecto, mostrando al usuario las funcionalidades correspondientes al Sprint 1 y explicando su funcionamiento dentro de la aplicación.
+
+También se presentaron los requisitos funcionales que serán desarrollados durante el Sprint 2, definiendo con mayor claridad el comportamiento esperado de cada funcionalidad.
+
+Con esta revisión se estableció una base común entre el equipo de desarrollo y el usuario para continuar con el desarrollo del proyecto, teniendo como referencia los requisitos definidos en el backlog y la retroalimentación obtenida durante la reunión.
+
+El equipo continuará con la implementación de los requisitos del Sprint 2 y posteriormente realizará una nueva revisión para validar las funcionalidades desarrolladas.
  
