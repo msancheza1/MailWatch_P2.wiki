@@ -8,9 +8,7 @@
 | Entrega | Sprint 2 — MVP versión 2 |
 | Periodo | Del 9 al 21 de octubre de 2026 |
 | Product Owner | Milena Araque |
-| Scrum Master | Mariana Sánchez |
-| Repositorio | [MailWatch_P2](https://github.com/msancheza1/MailWatch_P2) |
-| Guía de la entrega | [Documento maestro del Sprint 2](https://drive.google.com/file/d/1wmMFRqz1IMuqlVeASza2-OvqPdQ03Vph/view) |
+
 
 Este informe presenta el alcance, los avances, la gestión del trabajo, la segunda versión del caso de negocio, la estrategia de pruebas y el protocolo de usabilidad de MailWatch. Su estructura responde al documento maestro: caso de negocio (20 %), pruebas automáticas (20 %), protocolo de usabilidad (10 %), desarrollo del MVP V2 (30 %) y presentación (20 %).
 
