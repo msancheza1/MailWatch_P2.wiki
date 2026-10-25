@@ -103,6 +103,8 @@ Las capturas documentan estados observados en el navegador. Las pruebas automati
 
 <img width="2160" height="1500" alt="01-login" src="https://github.com/user-attachments/assets/1e49bb02-1507-46d6-8e28-9f729165091f" />
 
+<img width="689" height="490" alt="01-login" src="https://github.com/user-attachments/assets/77aeebc1-12b0-4106-959e-d4baa8d1e622" />
+
 
 ### Evidencia 2 — Formulario de registro
 
