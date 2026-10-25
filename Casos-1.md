@@ -101,24 +101,23 @@ Las capturas documentan estados observados en el navegador. Las pruebas automati
 
 ### Evidencia 1 — Pantalla de inicio de sesión
 
-<img width="2160" height="1500" alt="01-login" src="https://github.com/user-attachments/assets/1e49bb02-1507-46d6-8e28-9f729165091f" />
-
 <img width="689" height="490" alt="01-login" src="https://github.com/user-attachments/assets/77aeebc1-12b0-4106-959e-d4baa8d1e622" />
 
 
 ### Evidencia 2 — Formulario de registro
 
-<img width="1823" height="1106" alt="02-register" src="https://github.com/user-attachments/assets/a3a99849-5c01-4d4b-b324-7b82f320befb" />
+<img width="1184" height="729" alt="02-register" src="https://github.com/user-attachments/assets/d63e2e9c-1936-440d-a2c3-872905a95f42" />
 
 
 ### Evidencia 3 — Validación de contraseñas distintas
 
-<img width="1823" height="1202" alt="03-register-password-mismatch" src="https://github.com/user-attachments/assets/8f0e18c1-a06e-4a62-9f2f-0cc645ab486a" />
+<img width="1259" height="787" alt="03-register-password-mismatch" src="https://github.com/user-attachments/assets/47d806ce-ee29-4b4d-890e-0c80bd54ff19" />
 
 
 ### Evidencia 4 — Error de conexión a la base de datos
 
-<img width="1823" height="1040" alt="04-login-database-error" src="https://github.com/user-attachments/assets/d2155365-9ec8-4737-9fb9-9e19d3b76192" />
+<img width="1255" height="685" alt="04-login-database-error" src="https://github.com/user-attachments/assets/c5d685ef-c4c6-4a7a-a7bc-ee89e34a02ff" />
+
 
 
 ## 7. Acciones recomendadas
