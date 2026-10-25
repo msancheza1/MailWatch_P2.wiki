@@ -101,19 +101,23 @@ Las capturas documentan estados observados en el navegador. Las pruebas automati
 
 ### Evidencia 1 — Pantalla de inicio de sesión
 
-![Pantalla de inicio de sesión](./evidencias-pruebas/01-login.png)
+<img width="2160" height="1500" alt="01-login" src="https://github.com/user-attachments/assets/1e49bb02-1507-46d6-8e28-9f729165091f" />
+
 
 ### Evidencia 2 — Formulario de registro
 
-![Formulario de registro](./evidencias-pruebas/02-register.png)
+<img width="1823" height="1106" alt="02-register" src="https://github.com/user-attachments/assets/a3a99849-5c01-4d4b-b324-7b82f320befb" />
+
 
 ### Evidencia 3 — Validación de contraseñas distintas
 
-![Mensaje de contraseñas no coincidentes](./evidencias-pruebas/03-register-password-mismatch.png)
+<img width="1823" height="1202" alt="03-register-password-mismatch" src="https://github.com/user-attachments/assets/8f0e18c1-a06e-4a62-9f2f-0cc645ab486a" />
+
 
 ### Evidencia 4 — Error de conexión a la base de datos
 
-![Error de conexión a PostgreSQL durante el inicio de sesión](./evidencias-pruebas/04-login-database-error.png)
+<img width="1823" height="1040" alt="04-login-database-error" src="https://github.com/user-attachments/assets/d2155365-9ec8-4737-9fb9-9e19d3b76192" />
+
 
 ## 7. Acciones recomendadas
 
