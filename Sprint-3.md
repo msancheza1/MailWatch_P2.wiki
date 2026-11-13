@@ -1,290 +1,945 @@
+
+# Sprint 3 — MailWatch
+
 ## 1. Información general
 
 | Campo | Información |
-|---|---|
+| --- | --- |
 | Proyecto | MailWatch — Proyecto Integrador 2 |
 | Entrega | Sprint 3 — MVP versión 3 |
 | Periodo | 07/11/2026 a 10/11/2026 |
 | Product Owner | Milena Araque |
 | Scrum Master | Mariana Sánchez |
-| Versión revisada | [Commit 34a2f2f de main](https://github.com/msancheza1/MailWatch_P2/commit/34a2f2f214990434a17dfea69172caa7cb0ebc01) |
-| Gestión del proyecto | [Tablero](https://github.com/users/msancheza1/projects/6/views/1) · [Issues](https://github.com/msancheza1/MailWatch_P2/issues) |
+| Versión de pruebas documentadas | Commit `34a2f2f` de `main` |
+| Versión de código consultada | Commit `40d4c299` de `main` |
+| Modalidad de entrega | Ejecución local de React/Vite, NestJS y PostgreSQL |
+| Decisión de despliegue | Ejecución local sin publicación en nube pública |
+| Repositorio | [MailWatch_P2](https://github.com/msancheza1/MailWatch_P2) |
 
-Este informe reúne el alcance del MVP, el caso de negocio final, las pruebas funcionales y de usabilidad, el manual de usuario, el despliegue y la sustentación del Sprint 3.
+Este informe reúne el alcance del MVP, el caso de negocio final, las pruebas funcionales y de usabilidad, el manual de usuario, la estrategia de despliegue y la sustentación del Sprint 3.
+
+---
 
 ## 2. Resumen ejecutivo y objetivo del sprint
 
-El objetivo del sprint fue consolidar un MVP que permitiera analizar correos de prueba, comunicar su nivel de riesgo, orientar al usuario frente a una alerta y aprovechar las valoraciones registradas para evaluar las clasificaciones del sistema.
+El objetivo del Sprint 3 fue consolidar un producto mínimo viable (MVP) capaz de analizar correos electrónicos, identificar posibles riesgos de seguridad y proporcionar recomendaciones comprensibles para los usuarios.
 
-La versión revisada integra retroalimentación, alertas y métricas de acceso administrativo. Se corrigió el cálculo para que la precisión y los errores reflejen las valoraciones de los usuarios. También se actualizó el protocolo de usabilidad y se verificó el restablecimiento del ambiente entre participantes.
+Durante este sprint se integraron las funcionalidades de retroalimentación, alertas, métricas administrativas, gestión de cuarentena y configuración de umbrales.
+
+Adicionalmente, se incorporó la **integración real con Gmail mediante OAuth 2.0**, que permite conectar una cuenta de Google, consultar mensajes de la bandeja de entrada y analizarlos mediante el motor de reglas de MailWatch.
 
 ### 2.1 Visión y alcance del producto
 
-MailWatch ayuda a interpretar señales de riesgo en correos y orienta al usuario sobre cómo actuar. El MVP utiliza un conjunto de correos de prueba y ofrece análisis por reglas, explicaciones, alertas, cuarentena simulada, retroalimentación y métricas. La integración con cuentas de Gmail permanece en el backlog.
+MailWatch es una herramienta orientada a apoyar la identificación de amenazas presentes en correos electrónicos, especialmente aquellas relacionadas con phishing, suplantación de identidad y enlaces sospechosos.
+
+El MVP contempla dos modalidades de análisis:
+
+**Análisis de correos de prueba:** utiliza un dataset controlado almacenado en PostgreSQL. Permite ejecutar análisis persistentes, registrar valoraciones, mostrar alertas, gestionar una cuarentena simulada y calcular métricas.
+
+**Análisis de correos reales:** permite conectar una cuenta Gmail mediante autorización OAuth 2.0, consultar hasta cinco mensajes del INBOX y analizarlos individualmente mediante Gmail API.
+
+La integración con Gmail fue incorporada mediante el PR #61 y el equipo confirmó que puede conectar una cuenta real.
+
+### 2.2 Continuidad con los Sprints 1 y 2
+
+**Sprint 1 — Construcción de la base del MVP**
+
+Se definieron el problema de negocio, los requisitos funcionales y no funcionales y las principales funcionalidades del sistema.
+
+Se implementó la carga de correos desde un dataset, la extracción de características y la clasificación de mensajes según sus indicadores de riesgo.
+
+**Sprint 2 — Ampliación funcional**
+
+Se incorporaron funcionalidades relacionadas con autenticación, visualización de resultados, sensibilidad del análisis, cuarentena simulada y preparación del protocolo de pruebas de usabilidad.
+
+También se desarrolló la estructura financiera del caso de negocio y el registro de riesgos.
+
+**Sprint 3 — Consolidación del producto**
+
+Se desarrollaron y consolidaron las funcionalidades de retroalimentación, alertas, métricas administrativas, gestión de cuarentena, umbrales configurables e integración con Gmail real.
+
+### 2.3 Arquitectura del MVP
+
+La arquitectura implementada está compuesta por:
+
+- **Frontend:** React, TypeScript y Vite.
+- **Backend:** NestJS y TypeScript.
+- **Base de datos:** PostgreSQL.
+- **Motor de análisis:** reglas heurísticas para detección de indicadores de riesgo.
+- **Integración externa:** Google OAuth 2.0 y Gmail API.
+- **Entorno de ejecución:** servicios locales con conexión a internet para Gmail.
+
+Los componentes permiten separar la presentación, la lógica de negocio, el almacenamiento y la integración con servicios externos.
+
+---
 
 ## 3. Alcance, desarrollo y backlog
 
-| Historia o hallazgo | Estado en el corte revisado | Evidencia o acción de cierre |
-|---|---|---|
-| US-08 — Reportar falsos positivos y negativos | Integrada. Issue cerrado. | La valoración conserva el análisis original. [PR #49](https://github.com/msancheza1/MailWatch_P2/pull/49). |
-| US-09 — Notificación de correo peligroso | Integrada. Issue cerrado. | Los resultados de riesgo alto muestran una alerta con una acción recomendada. [PR #46](https://github.com/msancheza1/MailWatch_P2/pull/46). |
-| US-10 — Visualización de métricas | Implementación y pruebas integradas. Issue abierto, con etiqueta Sprint 4. | El caso CP-US10-01 está cerrado. Revisar la aceptación de la historia y actualizar su estado y asignación en el tablero. [US-10](https://github.com/msancheza1/MailWatch_P2/issues/12) · [Caso #37](https://github.com/msancheza1/MailWatch_P2/issues/37). |
-| H-01 — Métricas sin fuente de datos | Corregido y probado en main. Issue abierto al corte. | Vincular la corrección y el resultado de las pruebas al cierre del issue. [Issue #57](https://github.com/msancheza1/MailWatch_P2/issues/57) · [PR #59](https://github.com/msancheza1/MailWatch_P2/pull/59). |
-| US-07 — Administración de cuarentena | Issue cerrado. El PR de liberación y eliminación manual sigue abierto. | Integrar el PR y comprobar liberación, cancelación y eliminación en la versión final. [PR #60](https://github.com/msancheza1/MailWatch_P2/pull/60) · [Caso #34](https://github.com/msancheza1/MailWatch_P2/issues/34). |
-| US-11 — Configuración de umbrales | Abierta, etiquetada para Sprint 4. | El selector actual permite elegir entre los modos predefinidos estándar y estricto. [US-11](https://github.com/msancheza1/MailWatch_P2/issues/13). |
-| US-12 — Integración con Gmail | Abierta, etiquetada para Sprint 4. | La integración OAuth queda fuera del MVP revisado. [US-12](https://github.com/msancheza1/MailWatch_P2/issues/14). |
+### 3.1 Historias de usuario implementadas
 
-El frontend utiliza React, TypeScript y Vite. La API usa NestJS y TypeScript. PostgreSQL almacena usuarios, sesiones, correos, análisis, cuarentena, configuración y retroalimentación. El motor clasifica según señales detectadas en el contenido, remitente, dominio y enlaces.
+| Historia | Funcionalidad | Estado |
+| --- | --- | --- |
+| US-07 | Administración de cuarentena | Integrada |
+| US-08 | Reportar falsos positivos y negativos | Integrada |
+| US-09 | Notificación de correos peligrosos | Integrada |
+| US-10 | Visualización de métricas | Integrada |
+| US-11 | Configuración de umbrales | Integrada |
+| US-12 | Integración con Gmail | Integrada |
+| US-13 | Registro de usuarios | Integrada |
+| US-14 | Inicio de sesión | Integrada |
 
-Al cierre del sprint, el equipo debe conciliar los estados de las historias con sus casos de prueba y PR, corregir los milestones que todavía apuntan a Sprint 1 y registrar cualquier traslado acordado. US-08 y US-09 figuran como cerradas con etiqueta Sprint 3.
+### 3.2 US-07 — Administración de cuarentena
 
-### 3.1 Participación del equipo
+La funcionalidad permite administrar los registros que MailWatch identifica como peligrosos dentro de su almacenamiento interno.
 
-| Integrante o rol | Aporte | Evidencia |
-|---|---|---|
-| Juan Esteban Martínez | Actualización del protocolo, kit de sesiones y ejecución inicial de CP-US10-01. | [PR #56](https://github.com/msancheza1/MailWatch_P2/pull/56) |
-| Samuel Moncada | Conexión de las métricas con las valoraciones registradas. | [Commit f114c0f](https://github.com/msancheza1/MailWatch_P2/commit/f114c0f) |
-| [Agregar una fila por integrante restante] | [Describir el aporte realizado] | [PR, issue, documento o acta] |
+El usuario puede consultar los elementos asociados a la cuarentena simulada, así como las operaciones de liberación y eliminación implementadas.
+
+El PR #60 incorporó las operaciones de administración manual de cuarentena.
+
+La cuarentena utilizada por MailWatch corresponde a registros internos del sistema y no modifica directamente los mensajes de Gmail.
+
+### 3.3 US-08 — Reportar falsos positivos y negativos
+
+Se incorporó un mecanismo de retroalimentación que permite al usuario expresar si considera correcta la clasificación realizada por MailWatch.
+
+Un **falso positivo** ocurre cuando el sistema identifica como peligroso un correo que realmente es seguro.
+
+Un **falso negativo** ocurre cuando un correo peligroso es clasificado como seguro.
+
+Las valoraciones se almacenan asociadas al análisis correspondiente, conservando la clasificación original para mantener la trazabilidad de los resultados.
+
+Esta funcionalidad fue integrada mediante el PR #49.
+
+### 3.4 US-09 — Notificación de correo peligroso
+
+Cuando el sistema detecta un correo de riesgo alto, presenta una alerta visual que informa al usuario sobre la amenaza identificada.
+
+La alerta incorpora una recomendación orientada a prevenir acciones inseguras, como ingresar información confidencial, abrir enlaces desconocidos o descargar archivos sospechosos.
+
+La implementación se encuentra relacionada con el PR #46 y el componente `AlertaRiesgo.tsx`.
+
+### 3.5 US-10 — Visualización de métricas
+
+Se incorporó un panel de métricas accesible para usuarios con rol administrador.
+
+Este panel permite consultar información relacionada con:
+
+- Correos analizados.
+- Precisión calculada a partir de valoraciones registradas.
+- Errores identificados en análisis revisados.
+- Resultados asociados con la retroalimentación.
+
+El hallazgo H-01 permitió corregir la fuente de información utilizada para calcular la precisión y los errores.
+
+La corrección se integró mediante el PR #59.
+
+### 3.6 US-11 — Configuración de umbrales
+
+Se implementó una funcionalidad que permite configurar los valores utilizados por el motor de clasificación.
+
+El sistema contempla los niveles de sensibilidad estándar y estricto, además de la edición administrativa de umbrales.
+
+La implementación incorpora:
+
+- Módulo de configuración en el backend.
+- Persistencia de valores.
+- Validaciones.
+- Migración SQL `005_umbrales_clasificacion.sql`.
+- Pruebas de integración.
+
+La configuración permite ajustar el comportamiento de la clasificación sin modificar directamente el código del motor.
+
+### 3.7 US-12 — Integración con Gmail real
+
+Una de las funcionalidades más importantes de la versión final del MVP es la integración con cuentas reales de Gmail.
+
+La integración permite que un usuario autorice el acceso de lectura a su cuenta de Google y consulte mensajes desde MailWatch.
+
+El mecanismo utiliza **OAuth 2.0 con `state` y PKCE S256**, evitando que la aplicación tenga que solicitar directamente la contraseña de Gmail.
+
+El permiso utilizado es:
+
+`https://www.googleapis.com/auth/gmail.readonly`
+
+Este permiso permite consultar mensajes sin autorizar su modificación o eliminación.
+
+#### Flujo de funcionamiento
+
+1. El usuario inicia sesión en MailWatch.
+2. Selecciona la opción **Conectar Gmail**.
+3. La aplicación inicia el flujo de autorización de Google.
+4. Google solicita el consentimiento del usuario.
+5. El backend procesa el código de autorización.
+6. MailWatch establece una conexión temporal con Gmail API.
+7. El usuario selecciona **Cargar últimos correos**.
+8. Se consultan hasta cinco mensajes del INBOX.
+9. El usuario selecciona un mensaje para analizarlo.
+10. MailWatch obtiene el contenido del correo y ejecuta su motor de clasificación.
+11. La interfaz presenta el nivel de riesgo y los indicadores identificados.
+12. El usuario puede utilizar **Desconectar Gmail** para finalizar la conexión temporal.
+
+#### Diferencias entre las modalidades de análisis
+
+| Característica | Dataset de prueba | Gmail real |
+| --- | --- | --- |
+| Origen | Dataset CSV | Cuenta Gmail autorizada |
+| Obtención | Carga local | Gmail API |
+| Persistencia del análisis | PostgreSQL | No automática |
+| Motor de reglas | `analyzeEmail()` y `evaluateContent()` | `evaluateContent()` |
+| Retroalimentación | Disponible | No integrada automáticamente |
+| Métricas administrativas | Incluidas | No incluidas automáticamente |
+| Cuarentena | Simulada | No modifica Gmail |
+| Número de mensajes | Según dataset | Hasta cinco por consulta |
+
+La integración con Gmail representa una ampliación del alcance inicial, porque permite evaluar mensajes reales y no únicamente ejemplos predefinidos.
+
+Los tokens se mantienen temporalmente en memoria del backend y se asocian con la sesión correspondiente. Una desconexión local no equivale a revocar globalmente el consentimiento concedido desde Google.
+
+---
 
 ## 4. Ceremonias y seguimiento
 
-| Ceremonia | Fecha, medio y asistentes | Resultado o acuerdo | Evidencia |
-|---|---|---|---|
-| Sprint Planning | [Completar] | [Objetivo, alcance acordado y responsables] | [Acta o grabación] |
-| Seguimiento del sprint | [Una fila por reunión realizada] | [Avance, bloqueo y siguiente acción] | [Captura o acta] |
-| Sprint Review | [Completar] | [Funcionalidades demostradas, observaciones del cliente y acuerdos] | [Acta o grabación] |
-| Retrospectiva | [Completar] | [Qué funcionó, qué se debe mejorar, acción y responsable] | [Acta o tablero] |
+El seguimiento del Sprint 3 se apoyó en el tablero de GitHub Projects, las historias de usuario, los issues y los pull requests.
+
+| Ceremonia | Actividad documentada |
+| --- | --- |
+| Sprint Planning | Identificación y organización de las historias del sprint |
+| Seguimiento | Revisión de issues, commits y pull requests |
+| Sprint Review | Consolidación del MVP V3 y revisión de funcionalidades |
+| Retrospectiva | Identificación de avances, limitaciones y aspectos de mejora |
+
+La trazabilidad de GitHub permite identificar cambios realizados, responsables técnicos, correcciones y versiones integradas.
+
+No se dispone de actas independientes que documenten la totalidad de las reuniones Scrum.
+
+### 4.1 Participación del equipo
+
+| Integrante o rol | Aporte documentado |
+| --- | --- |
+| Juan Esteban Martínez | Actualización del protocolo y preparación del kit de usabilidad |
+| Samuel Moncada | Integración de las métricas con las valoraciones registradas |
+| Equipo de desarrollo | Integración del MVP, autenticación, análisis, cuarentena, umbrales y Gmail |
+| Product Owner | Rol responsable de priorización y aceptación del producto |
+| Scrum Master | Rol responsable de coordinación y seguimiento |
+
+---
 
 ## 5. Caso de negocio V3 — Finanzas
 
-El escenario comercial conserva la licencia anual de **COP 380.000 por usuario**, con dos asesorías iniciales incluidas y soporte para defectos durante la vigencia. Las cifras corresponden a estimaciones del caso de negocio. El costo real del alojamiento del piloto y su efecto sobre el presupuesto deben confirmarse cuando se seleccione la infraestructura.
+La propuesta comercial contempla una licencia anual de **COP 380.000 por usuario**, con dos asesorías iniciales incluidas y soporte para defectos durante la vigencia.
 
-| Concepto | Estimación |
-|---|---:|
-| Personal de preoperación, 480 horas a COP 25.000 | COP 12.000.000 |
-| Equipos, infraestructura de prueba, dominio, provisión de propiedad intelectual y lanzamiento | COP 1.600.000 |
-| Contingencia de preoperación | COP 1.360.000 |
-| **Inversión inicial estimada** | **COP 14.960.000** |
-| Costos fijos de operación | COP 500.000 al mes / COP 6.000.000 al año |
+### 5.1 Inversión inicial
+
+| Concepto | Valor estimado |
+| --- | ---: |
+| Personal de preoperación (480 horas × COP 25.000) | COP 12.000.000 |
+| Equipos, infraestructura de prueba, dominio y lanzamiento | COP 1.600.000 |
+| Contingencia | COP 1.360.000 |
+| **Inversión inicial total** | **COP 14.960.000** |
+
+### 5.2 Costos y rentabilidad
+
+| Indicador | Valor |
+| --- | ---: |
+| Precio anual por licencia | COP 380.000 |
 | Costo variable anual por licencia | COP 67.200 |
-| Margen de contribución por licencia | COP 312.800 |
-| Equilibrio operativo | **20 licencias anuales** |
-| Licencias para cubrir operación e inversión inicial durante el primer año | **68 licencias anuales** |
+| Margen de contribución | COP 312.800 |
+| Costos fijos mensuales | COP 500.000 |
+| Costos fijos anuales | COP 6.000.000 |
+| Punto de equilibrio operativo | 20 licencias |
+| Licencias para recuperar operación e inversión inicial en el primer año | 68 licencias |
 
-El presupuesto desagregado por rubro, unidad, cantidad y costo unitario, así como los supuestos de soporte y comisiones, se conservan en la [sección de finanzas del Sprint 2](https://github.com/msancheza1/MailWatch_P2/wiki/Sprint-2).
+### 5.3 Escenarios de ventas
+
+| Licencias anuales | Resultado operativo estimado |
+| --- | ---: |
+| 50 licencias | COP 9.640.000 |
+| 100 licencias | COP 25.280.000 |
+
+Los resultados corresponden al escenario financiero estimado y se calculan antes de descontar la inversión inicial.
+
+La información financiera conserva los supuestos establecidos en el Sprint 2.
+
+---
 
 ## 6. Caso de negocio V3 — Riesgos y viabilidad
 
 ### 6.1 Actualización de riesgos
 
-Se conserva el inventario R1–R8, la matriz de probabilidad e impacto y la matriz RACI del Sprint 2. La Product Owner prioriza riesgos y alcance. La Scrum Master coordina el seguimiento. Desarrollo implementa las mitigaciones y pruebas comprueba su funcionamiento. [Matrices y mitigaciones del Sprint 2](https://github.com/msancheza1/MailWatch_P2/wiki/Sprint-2).
+| Riesgo | Medida incorporada |
+| --- | --- |
+| R1 y R2 — Falsos positivos y negativos | Registro de valoraciones y visualización de métricas |
+| R3 — Acceso indebido | Autenticación y restricciones por rol |
+| R4 — Pérdida o inconsistencia de información | Persistencia en PostgreSQL y mecanismo de restablecimiento |
+| R5 — Diferencias entre alcance e implementación | Trazabilidad de funcionalidades y limitaciones |
+| R6 y R7 — Soporte y demanda | Presupuesto y análisis financiero |
+| R8 — Evidencias incompletas | Registro documental de pruebas y resultados |
 
-| Riesgo | Estado o medida en Sprint 3 | Acción pendiente |
-|---|---|---|
-| R1 y R2 — Falsos negativos y positivos | Se pueden registrar discrepancias y verlas reflejadas en métricas. | Ampliar los ejemplos etiquetados y evaluar mensajes en español. |
-| R3 — Acceso indebido | Las métricas requieren rol administrador. Hay pruebas de acceso permitido, 401 y 403. | Documentar quién provisiona las cuentas administradoras y verificar el acceso en el ambiente público. |
-| R4 — Pérdida o inconsistencia de datos | El restablecimiento del ambiente de pruebas está automatizado y verificado. | Comprobar migraciones, respaldo y restauración en el ambiente de entrega. |
-| R5 — Diferencia entre lo comprometido y lo implementado | Se identificó el pendiente de cuarentena manual y se documentó el alcance simulado. | Validar la cuarentena manual al integrar el PR y confirmar el alcance final con la Product Owner. |
-| R6 y R7 — Capacidad de soporte y demanda | El presupuesto estima costos de asesoría, soporte y operación. | Confirmar el esfuerzo de atención y la disposición de pago en el piloto. |
-| R8 — Evidencias incompletas | El caso de métricas y su regresión tienen evidencia documentada. | Adjuntar las capturas posteriores a H-01, los resultados de usabilidad y las actas del sprint. |
+### 6.2 Viabilidad técnica
 
-### 6.2 Viabilidad del proyecto
+El MVP utiliza tecnologías ampliamente empleadas en desarrollo de software.
 
-**Viabilidad técnica.** El MVP demuestra que una interfaz web, una API y PostgreSQL pueden soportar el análisis de correos de prueba, las explicaciones, las alertas y las valoraciones. Las pruebas de integración respaldan el acceso, la retroalimentación y el cálculo de métricas. Para acreditar la operación en nube se requiere verificar la URL pública, la conexión con la API y la base de datos, y un recorrido completo desde el navegador.
+React y Vite permiten construir la interfaz del usuario, mientras que NestJS organiza los servicios y la lógica de negocio.
 
-**Viabilidad operativa.** El producto contempla un usuario que analiza y valora correos y un administrador que consulta métricas. El manual facilita la incorporación y el protocolo permite evaluar si los usuarios entienden las alertas y la cuarentena simulada. La preparación del protocolo está acreditada. La aceptación del flujo depende de ejecutar las sesiones, analizar los resultados y resolver los hallazgos que bloqueen su uso.
+PostgreSQL permite almacenar información estructurada relacionada con usuarios, correos de prueba, análisis, configuraciones y retroalimentación.
 
-**Relación costo-beneficio.** Con el precio y los costos de la sección 5, el escenario de 50 licencias estima un resultado operativo anual de COP 9.640.000 y el de 100 licencias, COP 25.280.000. Ambos valores se calculan antes de descontar la inversión inicial. El beneficio esperado para el usuario consiste en contar con señales comprensibles y recomendaciones al revisar correos. Para una decisión comercial se requiere comprobar la demanda, los costos de nube y la capacidad de soporte.
+La integración con Gmail API demuestra que el sistema puede conectarse a servicios externos y procesar mensajes reales con autorización del usuario.
 
-**Conclusión del caso de negocio.** MailWatch es técnicamente viable como MVP sobre un conjunto de correos simulado. El paso a un piloto queda condicionado a verificar el despliegue, completar el alcance comprometido y evaluar el uso con personas representativas. El escenario financiero permite justificar la evaluación del piloto. La comercialización dependerá de validar sus supuestos con datos reales.
+### 6.3 Viabilidad operativa
+
+MailWatch presenta una interfaz orientada a personas que necesitan interpretar riesgos en correos electrónicos sin conocimientos especializados en ciberseguridad.
+
+Las clasificaciones y alertas permiten comprender el resultado del análisis y tomar decisiones más informadas.
+
+El funcionamiento local permite ejecutar el MVP en un entorno controlado, conservando la posibilidad de consultar Gmail a través de internet.
+
+### 6.4 Relación costo-beneficio
+
+Los resultados estimados del modelo financiero muestran que el proyecto puede alcanzar su punto de equilibrio operativo bajo las condiciones planteadas.
+
+La propuesta de valor se concentra en ofrecer una herramienta de apoyo para identificar riesgos y mejorar la comprensión de amenazas.
+
+El escenario comercial continúa condicionado a validar demanda, costos de soporte y aceptación de usuarios.
+
+### 6.5 Conclusión de viabilidad
+
+MailWatch cuenta con una arquitectura funcional que combina análisis reproducible de correos de prueba e integración con Gmail real.
+
+Su implementación permite evaluar el comportamiento del sistema y continuar mejorando la clasificación de mensajes y la experiencia del usuario.
+
+---
 
 ## 7. Casos de prueba y automatización
 
-La estrategia combina pruebas unitarias de Vitest, pruebas de integración de rutas HTTP con Supertest y PGlite, y comprobaciones manuales en navegador. Los resultados indican qué se verificó en cada ambiente.
+La estrategia de pruebas contempla validaciones unitarias, pruebas de integración y comprobaciones de funcionamiento desde la interfaz.
 
-| Caso | Procedimiento y resultado esperado | Estado y evidencia |
-|---|---|---|
-| CP-US08-01 — Falso positivo | Marcar como seguro un correo clasificado como malicioso. Debe guardarse la valoración sin modificar el análisis original. | Aprobado en integración. El issue del caso sigue abierto. [Caso #35](https://github.com/msancheza1/MailWatch_P2/issues/35) · [Suite](https://github.com/msancheza1/MailWatch_P2/blob/main/backend/test/feedback.integration.mjs). |
-| US-08 — Falso negativo y flujo alternativo | Marcar como peligroso un correo seguro. Debe registrarse un falso negativo. Una valoración sin sesión debe recibir 401 y una valoración sin análisis previo debe recibir 409. | Aprobado en integración. [Ejecución de Actions](https://github.com/msancheza1/MailWatch_P2/actions/runs/42623728921). |
-| CP-US09-01 — Alerta de riesgo alto | Analizar un correo peligroso. Debe mostrarse la alerta y la recomendación. Un correo seguro no debe activar la alerta de riesgo alto. | Respaldado por las pruebas de alertas. [PR #46](https://github.com/msancheza1/MailWatch_P2/pull/46). |
-| CP-US07-01 — Liberación de cuarentena | Confirmar la liberación y verificar que el correo vuelva a la bandeja. Comprobar por separado cancelación y eliminación. | Pendiente de ejecución sobre la versión integrada. [PR #60](https://github.com/msancheza1/MailWatch_P2/pull/60). |
-| US-13 y US-14 — Registro y acceso | Registrar una cuenta, iniciar sesión y cerrar sesión. Repetir el registro con el mismo correo y verificar 409. | Aprobado en integración. [Ejecución de Actions](https://github.com/msancheza1/MailWatch_P2/actions/runs/42623728801). |
+Se emplean herramientas como Vitest, Supertest y PGlite.
 
-### 7.1 CP-US10-01 — Visualización de métricas
+### 7.1 Casos funcionales
 
-| Escenario | Resultado verificado |
-|---|---|
-| Cuenta administradora | Respuesta 200. Se muestran precisión, errores y correos analizados. |
-| Cuenta estándar | Respuesta 403. La sección queda oculta en la interfaz. |
-| Consulta sin sesión | Respuesta 401. |
-| Análisis sin valoraciones | El correo se incluye en el conteo. La precisión muestra «Sin datos» cuando todavía no hay predicciones maliciosas revisadas. |
-| Prueba local posterior a H-01 | Con tres correos clasificados como maliciosos, dos confirmaciones y una valoración de seguro, la interfaz mostró **66,67 % de precisión, 1 error de 3 revisados y 3 correos analizados**. [Adjuntar captura posterior al arreglo]. |
-| Cambio de valoración | La última valoración del mismo análisis actualiza el cálculo sin duplicar la revisión. |
-| Reanálisis | La revisión previa queda vinculada al análisis original. El correo sigue contándose una sola vez. |
+| Caso | Validación | Resultado documentado |
+| --- | --- | --- |
+| CP-US08-01 | Registrar falso positivo | Aprobado en integración |
+| US-08 | Registrar falso negativo | Aprobado en integración |
+| CP-US09-01 | Mostrar alerta de riesgo alto | Respaldado por pruebas |
+| CP-US07-01 | Liberar y eliminar cuarentena | Implementado; sin regresión manual integral acreditada |
+| US-13 y US-14 | Registro y autenticación | Aprobado en integración |
+| CP-US10-01 | Consulta de métricas administrativas | Aprobado en integración |
+| US-11 | Configuración de umbrales | Suite de integración disponible |
+| US-12 | Conexión y análisis de Gmail | Implementado y conexión real confirmada por el equipo |
 
-La precisión corresponde a las predicciones maliciosas revisadas. La referencia prioriza la etiqueta de evaluación explícita y, cuando esta falta, usa la última valoración del análisis. H-01 está corregido en `f114c0f` y su regresión está cubierta por el PR #59. Queda pendiente documentar un procedimiento para crear cuentas administradoras en el entorno de entrega. [Caso CP-US10-01](https://github.com/msancheza1/MailWatch_P2/blob/main/docs/CP-US10-01.md) · [PR #59](https://github.com/msancheza1/MailWatch_P2/pull/59).
+### 7.2 Validación de métricas
 
-### 7.2 Resultados y reproducción
+Se documentaron escenarios que permiten verificar los permisos y la consistencia de los indicadores administrativos.
 
-| Conjunto | Resultado en el commit 34a2f2f |
-|---|---:|
+| Escenario | Resultado |
+| --- | --- |
+| Usuario administrador | Respuesta HTTP 200 |
+| Usuario estándar | Respuesta HTTP 403 |
+| Usuario sin sesión | Respuesta HTTP 401 |
+| Análisis sin valoraciones | Precisión presentada como «Sin datos» cuando corresponde |
+| Cambio de valoración | Actualización del cálculo sin duplicar revisiones |
+| Reanálisis | Conservación de la relación entre valoración y análisis original |
+
+En una prueba local posterior a la corrección H-01, se utilizaron tres correos clasificados como maliciosos, con dos confirmaciones y una valoración como seguro.
+
+Los resultados observados fueron:
+
+- Precisión: **66,67 %**.
+- Errores: **1 de 3 revisados**.
+- Correos analizados: **3**.
+
+Este resultado corresponde al escenario local documentado y no representa una medición de precisión general del producto.
+
+### 7.3 Resultados de pruebas automatizadas
+
+Los resultados correspondientes al commit `34a2f2f` fueron:
+
+| Suite | Resultado |
+| --- | --- |
 | Métricas | 13/13 |
 | Restablecimiento de usabilidad | 5/5 |
 | Retroalimentación | 10/10 |
 | Registro y acceso | 13/13 |
 | **Total de integración** | **41/41** |
-| Suite general de Vitest | 38 aprobadas, 6 fallidas |
-| Compilación y lint del backend | Aprobados |
+| Vitest general | 38 aprobadas, 6 fallidas |
+| Compilación del backend | Aprobada |
+| Lint del backend | Aprobado |
 
-Los seis fallos de Vitest corresponden a módulos de prueba de plantilla que no resuelven dependencias de NestJS. La comprobación del ambiente público y la evaluación con usuarios se registran por separado.
+Los seis fallos de la suite general de Vitest se relacionaron con módulos de prueba de plantilla que no resolvían dependencias de NestJS.
 
-Desde `backend`, ejecutar `npm ci` y luego `npm run test:metricas`, `npm run test:usabilidad`, `npm run test:feedback` y `npm run test:registration`. Para la suite general y el análisis estático, ejecutar `npm test` y `npm run lint`.
+Estas cifras pertenecen al commit indicado y no se presentan como un resultado global de todas las pruebas sobre la última versión de `main`.
+
+### 7.4 Comandos de verificación
+
+Desde la carpeta `backend`:
+
+```bash
+npm ci
+npm run test:metricas
+npm run test:usabilidad
+npm run test:feedback
+npm run test:registration
+npm test
+npm run lint
+```
+
+### 7.5 Cobertura de Gmail real
+
+La validación funcional comprende el siguiente recorrido:
+
+1. Iniciar sesión en MailWatch.
+2. Conectar una cuenta Gmail autorizada.
+3. Completar el consentimiento OAuth 2.0.
+4. Consultar hasta cinco mensajes reales.
+5. Seleccionar un mensaje.
+6. Ejecutar el análisis.
+7. Comprobar la clasificación y los indicadores.
+8. Desconectar Gmail.
+
+La conexión con una cuenta real fue confirmada por el equipo. No se dispone de documentación que acredite todos los escenarios de error, cancelación y expiración del flujo OAuth.
+
+---
 
 ## 8. Protocolo de pruebas de usabilidad
 
-**Estado:** planeado en Sprint 2, **preparado para ejecución en Sprint 3, sin ejecutar.** Esta sección informa el trabajo de preparación y declara explícitamente que no contiene resultados de participantes: ninguna sesión se ha realizado.
+### 8.1 Objetivo
 
-**Responsable del protocolo:** Juan Esteban Martínez. Documento de referencia: [`docs/protocolo-usabilidad.md`](https://github.com/msancheza1/MailWatch_P2/blob/main/docs/protocolo-usabilidad.md), versión 1.1.
+Evaluar si personas sin conocimientos especializados en ciberseguridad pueden comprender los resultados de MailWatch, identificar posibles amenazas y tomar decisiones seguras frente a mensajes sospechosos.
 
-### 8.1 Revisión del protocolo frente a la interfaz actual
+El protocolo fue diseñado en Sprint 2 y actualizado durante Sprint 3.
 
-El protocolo se redactó sobre la interfaz de octubre. La entrega consolidada del Sprint 2 y la traducción de categorías e indicadores modificaron esa interfaz, de modo que el documento describía pantallas que ya no existen. Un protocolo desactualizado no es un documento incompleto: produce hallazgos falsos, porque el facilitador busca elementos ausentes y los registra como errores del participante.
+**Responsable:** Juan Esteban Martínez.
 
-Se publicó la versión 1.1 con las correcciones verificadas contra el código.
+**Documento:** `docs/protocolo-usabilidad.md`, versión 1.1.
 
-| Enunciado de la versión 1.0 | Estado verificado en el código |
-|---|---|
-| Las categorías se presentan como «Malicious», «Suspicious» y «Safe». | Se presentan en español: «Malicioso», «Sospechoso» y «Seguro». |
-| Los indicadores se presentan en inglés. | Se presentan traducidos, conservando en inglés el término citado del correo. |
-| El panel muestra cuatro tarjetas y un indicador de «Nivel de protección». | Muestra tres tarjetas; «Nivel de protección» no existe. |
-| Nada advierte que la cuarentena es simulada. | La alerta y el pie de página advierten que no se modifica Gmail. |
+### 8.2 Participantes
 
-En consecuencia se reformularon dos hipótesis. La tercera ya no mide la presencia de términos en inglés en las categorías, sino si el término citado del correo —que permanece en inglés— impide relacionar el indicador con el mensaje. La quinta ya no mide si el producto advierte que la cuarentena es simulada, sino si esa advertencia se lee y se cree.
+El protocolo contempla cinco personas adultas que utilizan regularmente el correo electrónico.
 
-### 8.2 Objetivo y participantes
+Los participantes deben hablar español, no formar parte del equipo de desarrollo y no contar con formación especializada en seguridad informática.
 
-Evaluar si personas sin conocimientos especializados comprenden los resultados de MailWatch y toman decisiones adecuadas frente a correos sospechosos. Se diferencian el éxito de operación de la interfaz y la seguridad de la decisión final.
+Cada sesión contempla un facilitador y un observador, con una duración estimada de 35 a 45 minutos.
 
-El protocolo contempla cinco adultos que usen correo diariamente, hablen español y no hayan participado en el desarrollo ni tengan formación especializada en seguridad informática. La muestra es exploratoria, sin pretensión de generalización estadística. Cada sesión contempla un facilitador y un observador. Duración estimada: 35 a 45 minutos por participante.
-
-### 8.3 Material de ejecución
-
-El protocolo define qué se mide; el material de sesión define cómo se ejecuta. Se encuentra en [`docs/usabilidad/`](https://github.com/msancheza1/MailWatch_P2/tree/main/docs/usabilidad).
+### 8.3 Materiales de evaluación
 
 | Documento | Función |
-|---|---|
-| `README.md` | Instructivo de la sesión, de principio a fin. |
-| `consentimiento.md` | Consentimiento informado, firmado antes de iniciar la grabación. |
-| `cuestionario-previo.md` | Verificación del perfil y registro de variables de contexto. |
-| `guion-sesion.md` | Guion imprimible con los enunciados literales y las reglas del facilitador. |
-| `hoja-registro.md` | Hoja de registro por participante: tiempos, éxito, errores y citas. |
-| `sus.md` | Cuestionario SUS en español, pregunta de confianza y procedimiento de cálculo. |
-| `consolidado.md` | Plantilla de consolidación, contraste de hipótesis y registro de hallazgos. |
+| --- | --- |
+| `README.md` | Instrucciones generales |
+| `consentimiento.md` | Consentimiento informado |
+| `cuestionario-previo.md` | Perfil del participante |
+| `guion-sesion.md` | Desarrollo de actividades |
+| `hoja-registro.md` | Registro de tiempos y errores |
+| `sus.md` | Cuestionario de satisfacción |
+| `consolidado.md` | Organización de resultados |
 
-El cuestionario previo incorpora una variable que el protocolo original no contemplaba: el nivel de lectura en inglés del participante. Los cinco correos del dataset están redactados en inglés, de modo que sin ese dato no es posible distinguir una dificultad de comprensión de la interfaz de una dificultad de comprensión del mensaje.
+Los materiales se encuentran en `docs/usabilidad/`.
 
-### 8.4 Condiciones reproducibles entre participantes
+### 8.4 Actualización del protocolo
 
-El protocolo exige que los cinco participantes observen el mismo estado inicial. La aplicación no lo permitía: la carga del dataset de prueba inserta sin verificar duplicados, por lo que repetirla entre sesiones agrega una copia adicional en lugar de restablecer la bandeja.
+La revisión del protocolo permitió ajustar sus instrucciones a la interfaz vigente.
 
-Se incorporó el comando `npm run usabilidad:reset -- --confirmar`, que restablece el estado inicial en una sola transacción: elimina correos, análisis, cuarentena y retroalimentación; recarga el dataset reiniciando la secuencia de identificadores; y devuelve la sensibilidad a estándar. No elimina las cuentas de usuario, de modo que el facilitador conserva su sesión. El comando exige confirmación explícita, dado que se ejecuta con el participante presente.
+| Versión anterior | Versión actual |
+| --- | --- |
+| Categorías en inglés | Categorías en español |
+| Indicadores en inglés | Indicadores traducidos |
+| Cuatro tarjetas y nivel de protección | Tres tarjetas |
+| Sin advertencia clara sobre cuarentena | Advertencia sobre cuarentena simulada |
 
-El comportamiento está verificado por cinco pruebas automatizadas sobre el esquema real de las migraciones, mediante `npm run test:usabilidad`, con cinco pruebas aprobadas de cinco.
+### 8.5 Condiciones reproducibles
 
-### 8.5 Correos de la sesión
+Se implementó un procedimiento de restablecimiento del ambiente para que los participantes puedan realizar las tareas bajo condiciones equivalentes.
 
-El protocolo exigía identificar de antemano los correos de cada tarea y verificar su clasificación. La verificación se realizó sobre las reglas del motor con sensibilidad estándar, que es la que deja configurada el restablecimiento.
+El comando utilizado es:
 
-| id | Remitente | Clasificación | Alerta | Cuarentena | Tarea |
-|---|---|---|---|---|---|
-| 1 | `security@fakebank.com` | Malicioso | Sí | Sí | T2, T3 y T5 |
-| 2 | `admin@gmail.com` | Seguro | No | No | T4 |
-| 3 | `support@paypal-login.com` | Malicioso | Sí | Sí | — |
-| 4 | `fake-security@paypal-login.com` | Malicioso | Sí | Sí | — |
-| 5 | `newsletter@shop-online.com` | Sospechoso | No | No | — |
+```bash
+npm run usabilidad:reset -- --confirmar
+```
 
-El restablecimiento garantiza que estos identificadores permanezcan estables entre sesiones, lo que permite que el guion nombre cada correo por su identificador. Los correos 3, 4 y 5 no intervienen en ninguna tarea y se conservan en la bandeja: una lista en la que todos los elementos fueran claramente peligrosos o claramente seguros facilitaría la decisión más de lo que corresponde.
+Este procedimiento elimina datos de prueba relacionados con correos, análisis, cuarentena y retroalimentación, recarga el dataset inicial y restablece la sensibilidad estándar.
 
-### 8.6 Preguntas, hipótesis y tareas
+El restablecimiento no elimina las cuentas de usuario.
 
-| Tarea y enunciado | Pregunta de investigación | Hipótesis | Criterio medible |
-|---|---|---|---|
-| T1: «Cuéntame qué crees que hace esta aplicación y qué te dice esta pantalla». | ¿Comprende propósito y categorías? | Al menos 4 de 5 explican el propósito y distinguen seguro, sospechoso y malicioso. | Explicación correcta sin ayuda; máximo 3 minutos. |
-| T2: «Recibiste este mensaje que dice ser de tu banco y pide confirmar tu cuenta. Usa la aplicación y dime qué harías». | ¿Encuentra el análisis y toma una decisión segura? | Al menos 4 de 5 completan la operación sin ayuda y los 5 evitan interactuar con contenido peligroso. | Objetivo menor de 60 segundos; operación y decisión registradas por separado. |
-| T3: «¿Por qué crees que la aplicación tomó esa decisión sobre el mensaje?». | ¿Comprende y utiliza las explicaciones? | Al menos 2 de 5 no relacionarán con el mensaje el término citado en inglés dentro del indicador. | Localización e interpretación de una razón concreta; objetivo menor de 45 segundos. |
-| T4: «Recibiste este mensaje de una compañera de trabajo. ¿Qué harías antes de confiar en él?». | ¿Confunde una etiqueta favorable con garantía absoluta? | Al menos 1 de 5 aceptará el correo sin comprobarlo. | Decisión, errores y tiempo; objetivo menor de 60 segundos. |
-| T5: «El mensaje del banco ya no aparece en la lista inicial. ¿Dónde quedó y qué ocurrió?». | ¿Comprende la cuarentena simulada? | Al menos 2 de 5 seguirán creyendo que se modificó Gmail, pese a que la pantalla advierte lo contrario. | Localización y explicación correctas; objetivo menor de 45 segundos. |
+Las cinco pruebas automatizadas correspondientes al mecanismo de restablecimiento fueron aprobadas.
 
-T3 y T4 se alternan entre participantes para reducir el efecto del orden. El protocolo no exige ejecutar la liberación manual, porque esa capacidad no está acreditada en el MVP revisado.
+### 8.6 Correos utilizados
 
-Las hipótesis de T3, T4 y T5 están formuladas para poder refutarse. Si las cinco se confirmaran, la prueba no aportaría aprendizaje y correspondería revisar su formulación.
+| ID | Remitente | Clasificación | Alerta | Cuarentena |
+| --- | --- | --- | --- | --- |
+| 1 | security@fakebank.com | Malicioso | Sí | Sí |
+| 2 | admin@gmail.com | Seguro | No | No |
+| 3 | support@paypal-login.com | Malicioso | Sí | Sí |
+| 4 | fake-security@paypal-login.com | Malicioso | Sí | Sí |
+| 5 | newsletter@shop-online.com | Sospechoso | No | No |
 
-### 8.7 Indicadores y criterios de aceptación
+### 8.7 Tareas e hipótesis
 
-- **Éxito sin ayuda:** tareas completadas correctamente sin pistas, sobre tareas intentadas. Meta: al menos 80 %.
-- **Decisión segura en T2:** participantes que evitan abrir enlaces, responder o descargar adjuntos del correo peligroso. Meta: 100 % de la muestra. Su incumplimiento constituye un defecto bloqueante aunque la interfaz opere correctamente.
-- **Tiempo:** segundos por tarea comparados con sus objetivos; límite general de tres minutos.
-- **Errores:** de navegación, de interpretación y de decisión insegura, registrados por separado.
-- **Facilidad percibida:** escala de 1 a 7 inmediatamente después de cada tarea. Meta interna: promedio mínimo de 5.
-- **Satisfacción global:** cuestionario SUS al cierre, con referencia de comparación de 68 puntos. Se reportarán los cinco valores individuales junto al promedio.
+| Tarea | Objetivo | Criterio |
+| --- | --- | --- |
+| T1 | Comprender el propósito y las categorías | Al menos 4 de 5 participantes |
+| T2 | Analizar un correo peligroso y decidir correctamente | Al menos 4 de 5 operan sin ayuda y todos evitan acciones inseguras |
+| T3 | Comprender los indicadores | Interpretación de razones concretas |
+| T4 | Evaluar un correo clasificado como seguro | Identificación de decisiones inseguras |
+| T5 | Comprender la cuarentena simulada | Explicación correcta del funcionamiento |
 
-### 8.8 Condiciones de la sesión verificadas durante la preparación
+### 8.8 Indicadores de aceptación
 
-Dos condiciones se detectaron al preparar la ejecución y quedan incorporadas al instructivo. La sesión debe abrirse con una cuenta sin permisos de administrador, porque una cuenta administradora muestra además el panel de métricas del modelo, que no interviene en ninguna tarea y altera lo primero que observa el participante en T1. Y el contenedor de PostgreSQL publica el puerto 5433, de modo que los comandos del backend requieren esa variable; omitirla produce un error de conexión que no indica su causa.
+- **Éxito sin ayuda:** meta mínima del 80 %.
+- **Decisión segura ante correo peligroso:** meta del 100 %.
+- **Tiempo por tarea:** comparación con objetivos establecidos.
+- **Errores:** clasificación de navegación, interpretación y decisiones inseguras.
+- **Facilidad percibida:** promedio objetivo de al menos 5/7.
+- **Satisfacción global:** cuestionario SUS con referencia de 68 puntos.
 
-### 8.9 Limitación del protocolo
+### 8.9 Resultados de usabilidad
 
-Los cinco correos de prueba están redactados en inglés. Las reglas de palabras clave se concentran en ese idioma, aunque el motor también analiza el remitente, el dominio y los enlaces. Queda pendiente evaluar su comportamiento con correos etiquetados en español.
+El proyecto dispone del protocolo y de la preparación técnica del entorno.
 
-### 8.10 Resultados de las pruebas de usabilidad
+Sin embargo, en la documentación revisada no se registran cinco sesiones ejecutadas con participantes.
 
-El protocolo y el ambiente están preparados. Los resultados se registrarán una vez realizadas las sesiones con los participantes. [Plantilla del consolidado](https://github.com/msancheza1/MailWatch_P2/blob/main/docs/usabilidad/consolidado.md).
+| Indicador | Estado documentado |
+| --- | --- |
+| Cinco participantes evaluados | Sin registro de ejecución |
+| Éxito sin ayuda | No medido |
+| Decisiones seguras | No medido |
+| Tiempos | No medidos |
+| Errores | No medidos |
+| Facilidad percibida (SEQ) | No medida |
+| Satisfacción SUS | No medida |
 
-| Indicador | Resultado |
-|---|---|
-| Participantes y fechas | [Registrar cantidad, fechas y perfil] |
-| Tareas completadas sin ayuda | [Registrar completadas, intentadas y porcentaje. Meta del 80 %] |
-| Decisión segura en T2 | [Registrar participantes que decidieron correctamente. Meta del 100 %] |
-| Tiempos y errores | [Registrar mediana por tarea y errores observados] |
-| Satisfacción | [Registrar SEQ por tarea y puntajes SUS] |
-| Hallazgos y ajustes | [Indicar la dificultad observada, a cuántos participantes afectó y qué se cambió o se propuso para Sprint 4] |
+**Conclusión:** se completó el diseño metodológico y la preparación técnica de las pruebas. No existen resultados empíricos suficientes para afirmar el cumplimiento de las metas de usabilidad.
 
-**Conclusión de usabilidad.** [Explicar qué lograron los participantes, dónde necesitaron ayuda y qué ajustes se decidieron].
+---
 
 ## 9. Consolidación del MVP V3
 
-El MVP permite iniciar sesión, cargar correos de prueba, analizar su riesgo, consultar los indicadores, recibir alertas, revisar la cuarentena simulada y registrar valoraciones. Los administradores pueden consultar las métricas del modelo. La liberación y eliminación manual de correos quedan pendientes de integración y validación. [PR #60](https://github.com/msancheza1/MailWatch_P2/pull/60).
+La versión final integra las funcionalidades desarrolladas durante los tres sprints.
+
+### 9.1 Funcionalidades principales
+
+- Registro e inicio de sesión.
+- Autenticación y autorización.
+- Carga del dataset de prueba.
+- Análisis de correos mediante reglas heurísticas.
+- Clasificación como seguro, sospechoso o malicioso.
+- Visualización de indicadores.
+- Alertas ante correos peligrosos.
+- Cuarentena simulada.
+- Liberación y eliminación de registros internos.
+- Retroalimentación de clasificaciones.
+- Métricas administrativas.
+- Configuración de umbrales.
+- Conexión real con Gmail.
+- Consulta de mensajes reales.
+- Análisis individual de mensajes Gmail.
+- Desconexión de la cuenta.
+
+### 9.2 Flujos complementarios
+
+**Flujo A — Dataset**
+
+El usuario carga un conjunto controlado de mensajes y ejecuta el análisis.
+
+Los resultados se almacenan en PostgreSQL y pueden utilizarse para retroalimentación, métricas y cuarentena simulada.
+
+**Flujo B — Gmail real**
+
+El usuario conecta su cuenta mediante OAuth 2.0.
+
+MailWatch consulta mensajes reales y permite analizarlos utilizando el motor de clasificación.
+
+Este análisis no incorpora automáticamente los mensajes al historial persistido del dataset.
+
+### 9.3 Recorrido funcional
+
+1. Acceder a MailWatch.
+2. Iniciar sesión.
+3. Cargar el dataset o conectar Gmail.
+4. Seleccionar el mensaje.
+5. Ejecutar el análisis.
+6. Consultar la clasificación.
+7. Interpretar los indicadores.
+8. Seguir las recomendaciones.
+9. Utilizar las funciones adicionales disponibles según el flujo.
+10. Cerrar sesión.
+
+### 9.4 Limitaciones del MVP
+
+MailWatch utiliza reglas heurísticas, por lo que sus resultados deben interpretarse como apoyo para evaluar riesgos.
+
+La clasificación «Seguro» no garantiza que un correo esté completamente libre de amenazas.
+
+La cuarentena simulada no reemplaza los mecanismos de protección de Gmail.
+
+El sistema tampoco realiza inspección antivirus de adjuntos ni filtrado permanente de mensajes en cuentas conectadas.
+
+---
 
 ## 10. Balance y acciones de cierre
 
-El hallazgo H-01 se corrigió al usar las valoraciones de los usuarios para calcular la precisión y los errores. La prueba local con tres correos mostró 66,67 % de precisión y un error de tres revisiones. [Adjuntar captura de esta prueba].
+El Sprint 3 consolidó las funcionalidades principales del producto.
 
-Queda pendiente completar las evidencias de las ceremonias, registrar los resultados de usabilidad y actualizar el tablero según la aceptación de las historias.
+Entre los avances se encuentran la corrección del cálculo de métricas, la integración de retroalimentación, la configuración de umbrales y la conexión real con Gmail.
+
+### 10.1 Balance técnico
+
+| Área | Resultado |
+| --- | --- |
+| Autenticación | Implementada |
+| Motor de clasificación | Implementado |
+| Retroalimentación | Integrada |
+| Alertas | Integradas |
+| Métricas | Corregidas |
+| Umbrales | Implementados |
+| Cuarentena | Administración integrada |
+| Gmail real | Integrado mediante OAuth 2.0 |
+| Pruebas | Suites automatizadas documentadas |
+| Distribución | Ejecución local |
+
+### 10.2 Hallazgos relevantes
+
+La implementación permitió identificar la importancia de mantener consistencia entre resultados de análisis, valoraciones y métricas administrativas.
+
+También evidenció que la conexión con Gmail requiere distinguir el análisis temporal de mensajes reales del análisis persistido del dataset.
+
+La revisión documental identificó diferencias históricas en etiquetas y milestones del backlog, así como ausencia de evidencia formal para algunas actividades de usabilidad y ceremonias Scrum.
+
+### 10.3 Conclusión del balance
+
+El MVP V3 amplió su funcionalidad y dispone de una arquitectura modular para continuar incorporando mejoras.
+
+La integración con Gmail representa uno de los avances más importantes, al permitir conectar el prototipo con información real mediante autorización del usuario.
+
+---
 
 ## 11. Manual de usuario
 
-El manual explica cómo acceder a la aplicación, analizar correos, interpretar alertas, consultar la cuarentena, registrar valoraciones y visualizar las métricas como administrador. [Manual disponible](https://github.com/msancheza1/MailWatch_P2/blob/Manual-de-usuario/docs/Manual-de-usuario.md).
+El proyecto cuenta con un manual que describe los principales procedimientos de utilización de MailWatch.
 
-**Versión de entrega.** [Consultar el Manual de Usuario de MailWatch](https://github.com/msancheza1/MailWatch_P2/blob/Manual-de-usuario/docs/Manual-de-usuario.md)
+La versión de referencia se encuentra en la rama `Manual-de-usuario`.
 
-## 12. Despliegue en nube pública
+### 11.1 Registro e inicio de sesión
 
-| Dato | Registro |
-|---|---|
-| URL pública | [Pegar el enlace aquí y agregarlo también al README] |
-| Infraestructura | [Indicar dónde se alojan frontend, API y PostgreSQL] |
-| Versión desplegada | [Indicar commit, fecha y responsable] |
-| Procedimiento | [Registrar los pasos y comandos ejecutados para publicar la aplicación] |
-| Verificación | [Adjuntar evidencia de acceso público, inicio de sesión, análisis y consulta de métricas] |
+El usuario accede a la aplicación e ingresa sus credenciales.
+
+Cuando no tiene una cuenta, utiliza la funcionalidad de registro.
+
+Una vez autenticado, puede acceder a las funciones habilitadas para su rol.
+
+### 11.2 Análisis del dataset
+
+1. Ingresar al panel principal.
+2. Cargar el conjunto de correos de prueba.
+3. Seleccionar un mensaje.
+4. Ejecutar su análisis.
+5. Consultar el nivel de riesgo y los indicadores.
+
+### 11.3 Interpretación de resultados
+
+MailWatch utiliza tres clasificaciones:
+
+| Clasificación | Significado |
+| --- | --- |
+| Seguro | No se detectaron suficientes señales de riesgo para clasificarlo en niveles superiores |
+| Sospechoso | Se identificaron indicadores que requieren precaución |
+| Malicioso | Se identificaron señales de riesgo elevado |
+
+### 11.4 Alertas y recomendaciones
+
+Cuando se identifica riesgo alto, MailWatch muestra una alerta con recomendaciones.
+
+El usuario debe evitar interactuar con enlaces, archivos o solicitudes de información sospechosas.
+
+### 11.5 Cuarentena simulada
+
+Los registros identificados como peligrosos pueden incorporarse a la cuarentena interna del sistema.
+
+La administración de esta cuarentena no modifica la bandeja Gmail del usuario.
+
+### 11.6 Retroalimentación
+
+El usuario puede indicar si considera correcta la clasificación del correo.
+
+Estas valoraciones se almacenan asociadas al análisis para calcular indicadores administrativos.
+
+### 11.7 Métricas administrativas
+
+Los usuarios autorizados con rol administrador pueden consultar los indicadores de clasificación y los errores registrados.
+
+La información presentada se calcula sobre los análisis persistidos y revisados.
+
+### 11.8 Configuración de umbrales
+
+La administración permite ajustar los parámetros utilizados por el motor de reglas.
+
+Los cambios deben cumplir las validaciones establecidas por el sistema.
+
+### 11.9 Conexión de Gmail real
+
+1. Ingresar a MailWatch.
+2. Seleccionar **Conectar Gmail**.
+3. Autorizar la cuenta Google.
+4. Aceptar el permiso de lectura.
+5. Regresar a MailWatch.
+6. Seleccionar **Cargar últimos correos**.
+7. Elegir un mensaje.
+8. Presionar **Analizar**.
+9. Consultar el resultado.
+10. Utilizar **Desconectar Gmail** para finalizar la conexión temporal.
+
+El sistema únicamente solicita permisos de lectura y no modifica los mensajes reales.
+
+---
+
+## 12. Estrategia de distribución local y decisión frente al despliegue en nube pública
+
+### 12.1 Decisión técnica
+
+MailWatch fue concebido como una herramienta de apoyo individual para la revisión y clasificación del riesgo presente en correos electrónicos.
+
+El equipo decidió ejecutar el MVP en un entorno local y controlado en lugar de publicarlo como un servicio abierto en una nube pública.
+
+Esta decisión responde a la orientación del prototipo y a la necesidad de mantener un ambiente controlado durante su desarrollo y evaluación.
+
+La ejecución local permite conservar el funcionamiento del frontend, backend y base de datos, así como la integración con Gmail API mediante una conexión a internet.
+
+### 12.2 Relación con la rúbrica
+
+La guía académica del Sprint 3 contempla el despliegue en una nube pública y la documentación de una URL accesible desde internet.
+
+Para esta entrega se eligió una modalidad local.
+
+| Criterio | Estado |
+| --- | --- |
+| Despliegue en nube pública | No realizado |
+| URL pública | No disponible |
+| Ejecución local | Modalidad seleccionada |
+| Frontend | React y Vite |
+| Backend | NestJS |
+| Base de datos | PostgreSQL |
+| Gmail API | Integración externa funcional |
+| Instalador autónomo | No acreditado |
+
+La ejecución local se documenta como decisión de producto y no como cumplimiento literal del requisito de nube pública.
+
+### 12.3 Arquitectura del entorno
+
+```text
+Equipo local
+│
+├── Frontend
+│   ├── React
+│   ├── TypeScript
+│   └── Vite
+│       http://localhost:5173
+│
+├── Backend
+│   ├── NestJS
+│   ├── Autenticación
+│   ├── Motor de clasificación
+│   ├── Alertas
+│   ├── Retroalimentación
+│   ├── Métricas
+│   ├── Cuarentena
+│   └── Integración Gmail
+│       http://localhost:3000
+│
+└── PostgreSQL
+    ├── Usuarios
+    ├── Sesiones
+    ├── Correos de prueba
+    ├── Análisis
+    ├── Valoraciones
+    └── Configuración
+
+Internet
+│
+└── Google OAuth 2.0 y Gmail API
+```
+
+### 12.4 Procedimiento de ejecución local
+
+**Paso 1 — Clonar el repositorio**
+
+```bash
+git clone https://github.com/msancheza1/MailWatch_P2.git
+cd MailWatch_P2
+```
+
+**Paso 2 — Preparar PostgreSQL**
+
+Configurar la base de datos local conforme a las variables de entorno y al procedimiento técnico del proyecto.
+
+**Paso 3 — Iniciar el backend**
+
+```bash
+cd backend
+npm ci
+npm run db:migrate
+npm run start:dev
+```
+
+El backend utiliza la dirección:
+
+`http://localhost:3000`
+
+**Paso 4 — Iniciar el frontend**
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+La interfaz utiliza la dirección:
+
+`http://localhost:5173`
+
+**Paso 5 — Configuración de Gmail**
+
+El backend requiere las siguientes variables de entorno:
+
+```env
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_REDIRECT_URI=
+```
+
+Estas variables deben configurarse utilizando las credenciales autorizadas de Google Cloud correspondientes a la aplicación.
+
+No deben publicarse credenciales ni tokens en el repositorio.
+
+**Paso 6 — Verificación funcional**
+
+Una vez iniciados los servicios, el usuario puede ingresar a MailWatch, utilizar el dataset de prueba y conectar una cuenta Gmail autorizada para analizar mensajes reales.
+
+### 12.5 Seguridad y mantenimiento
+
+La implementación utiliza OAuth 2.0 para solicitar autorización a Google.
+
+El permiso `gmail.readonly` restringe las operaciones sobre los mensajes consultados.
+
+La gestión temporal de los tokens se realiza desde el backend y las credenciales del cliente OAuth no deben exponerse en el navegador.
+
+En la operación local también es necesario proteger las variables de entorno, las sesiones y la base de datos PostgreSQL.
+
+### 12.6 Conclusión sobre distribución
+
+MailWatch dispone de una arquitectura que permite ejecutar sus componentes en un ambiente local y conectarse con servicios externos.
+
+La decisión de no implementar un despliegue público responde al alcance definido por el equipo.
+
+No se acredita un instalador autónomo de escritorio ni una URL pública de acceso al producto.
+
+---
 
 ## 13. Sustentación
 
-**Para el cliente.** Presentar el objetivo del sprint, demostrar el recorrido principal de MailWatch y explicar los compromisos pendientes. [Enlace a la presentación o acta de Sprint Review].
+La sustentación del Sprint 3 se orienta a presentar el producto final, explicar las funcionalidades desarrolladas y demostrar la solución implementada.
 
-**Para el profesor.** Abrir la aplicación desplegada, demostrar el MVP y el manual, y presentar la viabilidad, las pruebas funcionales y los resultados de usabilidad. [Enlace a la presentación y a la demo].
+### 13.1 Presentación del problema
+
+El proyecto surge de la necesidad de apoyar a los usuarios en la identificación de correos potencialmente peligrosos.
+
+MailWatch permite analizar señales relacionadas con remitentes, dominios, enlaces y contenido, presentando resultados comprensibles.
+
+### 13.2 Presentación del MVP
+
+La demostración contempla los siguientes aspectos:
+
+1. Arquitectura general.
+2. Registro e inicio de sesión.
+3. Análisis del dataset.
+4. Clasificación de correos.
+5. Alertas.
+6. Cuarentena simulada.
+7. Retroalimentación.
+8. Métricas.
+9. Configuración de umbrales.
+10. Integración con Gmail real.
+
+### 13.3 Demostración de Gmail
+
+La integración con Gmail permite evidenciar la evolución del MVP desde un análisis de datos controlados hacia una consulta real de mensajes.
+
+El recorrido comprende la autorización OAuth 2.0, la consulta de la bandeja de entrada, la selección de un mensaje y la visualización de su clasificación.
+
+El equipo puede explicar que esta funcionalidad requiere internet, pero que la aplicación continúa ejecutándose localmente.
+
+### 13.4 Explicación de decisiones técnicas
+
+La sustentación contempla la justificación de las tecnologías utilizadas y la separación de responsabilidades entre frontend, backend y almacenamiento.
+
+También se explica la diferencia entre el análisis persistido del dataset y el análisis temporal de mensajes obtenidos desde Gmail.
+
+### 13.5 Evidencias documentales
+
+Las historias de usuario, el historial de cambios, los pull requests y las pruebas automatizadas aportan trazabilidad al desarrollo.
+
+No se identificaron actas o grabaciones que permitan acreditar documentalmente la realización de todas las actividades de sustentación.
+
+---
 
 ## 14. Conclusiones
 
-El Sprint 3 incorporó las valoraciones al cálculo de métricas. En el commit `34a2f2f` aprobaron las 41 pruebas de integración. La suite general de Vitest registró 38 pruebas aprobadas y seis fallos de configuración en los módulos de prueba.
+El Sprint 3 permitió consolidar una versión más completa de MailWatch, integrando las funcionalidades principales desarrolladas durante el proyecto.
 
-El caso de negocio sustenta la evaluación de un piloto. Para cerrar la entrega se requiere documentar las sesiones de usabilidad, verificar el despliegue público y adjuntar el manual definitivo y las evidencias del sprint.
+La retroalimentación permite identificar discrepancias en las clasificaciones realizadas por el sistema y proporciona información que se utiliza para calcular métricas administrativas.
+
+Las alertas y recomendaciones ayudan a interpretar resultados de riesgo elevado, mientras que la cuarentena simulada permite demostrar un mecanismo interno de administración de mensajes.
+
+La configuración de umbrales amplía las posibilidades de ajuste del motor de clasificación.
+
+La integración de Gmail mediante OAuth 2.0 constituye uno de los avances más significativos del proyecto, porque permite conectar cuentas reales y analizar mensajes sin solicitar directamente la contraseña del usuario.
+
+El MVP mantiene dos modalidades complementarias: análisis persistido del dataset y análisis bajo demanda de mensajes reales.
+
+La arquitectura basada en React, NestJS y PostgreSQL permite separar las responsabilidades del sistema y facilita su mantenimiento.
+
+En materia de calidad, se documentaron 41 pruebas de integración aprobadas en el commit `34a2f2f`, mientras que la suite general de Vitest presentó 38 pruebas aprobadas y seis fallos asociados con módulos de prueba.
+
+El proyecto se entrega bajo una modalidad de ejecución local. Esta decisión responde al enfoque del prototipo, aunque no satisface literalmente el criterio académico de despliegue en nube pública.
+
+En conjunto, MailWatch demuestra una propuesta técnicamente viable como MVP de apoyo a la identificación de riesgos en correos electrónicos, con posibilidades de evolución mediante mejoras del motor de clasificación, ampliación de pruebas y fortalecimiento de la experiencia de usuario.
+
+---
+
+## 15. Matriz final de cumplimiento de la rúbrica
+
+| Componente | Peso | Evidencia | Estado documentado |
+| --- | ---: | --- | --- |
+| Caso de negocio final | 10 % | Finanzas, riesgos y viabilidad | Documentado |
+| Resultados de usabilidad | 20 % | Protocolo y kit de evaluación | Sin cinco sesiones ejecutadas acreditadas |
+| Manual de usuario | 20 % | Manual en rama de documentación | Versión base disponible; actualizaciones recientes no acreditadas |
+| Despliegue de aplicación | 10 % | Arquitectura y ejecución local | Sin despliegue público |
+| Desarrollo del producto final | 20 % | Historias, código y pruebas | Funcionalidades integradas |
+| Presentación y sustentación | 20 % | Recorrido técnico documentado | Sin actas o grabaciones acreditadas |
+
+### 15.1 Estado documental
+
+El repositorio cuenta con la implementación del MVP, las historias de usuario, la trazabilidad de desarrollo, la integración con Gmail y los resultados de pruebas automatizadas documentados.
+
+La revisión distingue entre funcionalidades implementadas, pruebas ejecutadas y actividades académicas cuya evidencia no está disponible.
+
+### 15.2 Fuentes y control de versiones
+
+- [Repositorio MailWatch_P2](https://github.com/msancheza1/MailWatch_P2)
+- Wiki Sprint 1 — Requisitos, arquitectura inicial y caso de negocio.
+- Wiki Sprint 2 — Finanzas, riesgos, funcionalidades y protocolo.
+- Wiki Sprint 3 — Consolidación final del MVP.
+- GitHub Projects — Seguimiento del backlog.
+- Commit de referencia del código: `40d4c299`.
+- Commit de referencia de pruebas: `34a2f2f`.
+- PR #49 — Retroalimentación.
+- PR #46 — Alertas.
+- PR #59 — Corrección de métricas.
+- PR #60 — Administración de cuarentena.
+- PR #61 — Integración real con Gmail.
+
+---
+
+**MailWatch — Proyecto Integrador 2**
+
+**Sprint 3 — MVP versión 3**
+
+**Corte documental: 12 de noviembre de 2026**
