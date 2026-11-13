@@ -904,24 +904,13 @@ En conjunto, MailWatch demuestra una propuesta técnicamente viable como MVP de 
 
 ---
 
-## 15. Matriz final de cumplimiento de la rúbrica
-
-| Componente | Peso | Evidencia | Estado documentado |
-| --- | ---: | --- | --- |
-| Caso de negocio final | 10 % | Finanzas, riesgos y viabilidad | Documentado |
-| Resultados de usabilidad | 20 % | Protocolo y kit de evaluación | Sin cinco sesiones ejecutadas acreditadas |
-| Manual de usuario | 20 % | Manual en rama de documentación | Versión base disponible; actualizaciones recientes no acreditadas |
-| Despliegue de aplicación | 10 % | Arquitectura y ejecución local | Sin despliegue público |
-| Desarrollo del producto final | 20 % | Historias, código y pruebas | Funcionalidades integradas |
-| Presentación y sustentación | 20 % | Recorrido técnico documentado | Sin actas o grabaciones acreditadas |
-
-### 15.1 Estado documental
+## 15. Estado documental
 
 El repositorio cuenta con la implementación del MVP, las historias de usuario, la trazabilidad de desarrollo, la integración con Gmail y los resultados de pruebas automatizadas documentados.
 
 La revisión distingue entre funcionalidades implementadas, pruebas ejecutadas y actividades académicas cuya evidencia no está disponible.
 
-### 15.2 Fuentes y control de versiones
+### 15.1 Fuentes y control de versiones
 
 - [Repositorio MailWatch_P2](https://github.com/msancheza1/MailWatch_P2)
 - Wiki Sprint 1 — Requisitos, arquitectura inicial y caso de negocio.
